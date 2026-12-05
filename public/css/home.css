@@ -130,28 +130,6 @@ header {
     background: var(--surface-background);
 }
 
-.theme-icon {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.8;
-}
-
-.sun-icon {
-    display: none;
-}
-
-html[data-theme="dark"] .moon-icon {
-    display: none;
-}
-
-html[data-theme="dark"] .sun-icon {
-    display: block;
-}
-
 .container {
     display: flex;
     flex-direction: row;
