@@ -39,7 +39,7 @@ O foco é o estudo de interfaces responsivas, organização de páginas e intera
 
 ### Páginas publicadas
 
-> Os links abaixo apontam para a versão estática anterior. GitHub Pages não executa PHP, então a versão em Laravel precisa de uma hospedagem com suporte a PHP.
+> A página inicial no GitHub Pages ainda é a versão estática anterior, já que o GitHub Pages não executa PHP. A Vercel roda a versão em Laravel (veja "Deploy na Vercel" abaixo).
 
 - [Página inicial — GitHub Pages](https://arthurrosa1.github.io/clone-youtube/)
 - [Página de vídeo — Vercel](https://clone-youtube-khaki.vercel.app/pi.html)
@@ -61,6 +61,19 @@ composer dev        # inicia o servidor em http://127.0.0.1:8000
 | `/video` | Página do player e recomendações de NBA |
 
 Os endereços antigos `/pi.html` e `/index.html` redirecionam para as novas rotas.
+
+### Deploy na Vercel
+
+A Vercel não executa PHP nativamente; o projeto usa o runtime comunitário [`vercel-php`](https://github.com/vercel-community/php):
+
+- `api/index.php` encaminha as requisições para o `public/index.php` do Laravel.
+- `vercel.json` serve `public/` como arquivos estáticos, envia as demais rotas para a função PHP e aponta caches e views compiladas para `/tmp` (o único diretório gravável).
+
+Configuração no painel da Vercel:
+
+1. **Settings → Build and Deployment → Root Directory**: deixar vazio (raiz do repositório).
+2. **Framework Preset**: `Other`.
+3. **Settings → Environment Variables**: criar `APP_KEY` com o valor de `php artisan key:generate --show`.
 
 ### Testes
 
