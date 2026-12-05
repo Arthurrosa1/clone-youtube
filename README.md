@@ -7,11 +7,11 @@ Uma recriação de páginas do YouTube, feita para praticar HTML, CSS, JavaScrip
 [![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
 [![HTML5](https://img.shields.io/badge/HTML5-estrutura-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-estilos-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-tema interativo-F7DF1E?logo=javascript&logoColor=111)](https://developer.mozilla.org/docs/Web/JavaScript)
-[![Deploy na Vercel](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel&logoColor=white)](https://clone-youtube-khaki.vercel.app/pi.html)
+[![JavaScript](https://img.shields.io/badge/JavaScript-tema%20interativo-F7DF1E?logo=javascript&logoColor=111)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Deploy na Vercel](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel&logoColor=white)](https://clone-youtube-khaki.vercel.app/)
 
 [Abrir página inicial](https://arthurrosa1.github.io/clone-youtube/) ·
-[Abrir página de vídeo](https://clone-youtube-khaki.vercel.app/pi.html)
+[Abrir página de vídeo](https://clone-youtube-khaki.vercel.app/)
 
 </div>
 
@@ -42,7 +42,7 @@ O foco é o estudo de interfaces responsivas, organização de páginas e intera
 > A página inicial no GitHub Pages ainda é a versão estática anterior, já que o GitHub Pages não executa PHP. A Vercel roda a versão em Laravel (veja "Deploy na Vercel" abaixo).
 
 - [Página inicial — GitHub Pages](https://arthurrosa1.github.io/clone-youtube/)
-- [Página de vídeo — Vercel](https://clone-youtube-khaki.vercel.app/pi.html)
+- [Página de vídeo — Vercel](https://clone-youtube-khaki.vercel.app/)
 
 ### Executar localmente
 
