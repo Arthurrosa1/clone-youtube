@@ -2,8 +2,9 @@
 
 # YouTube Clone
 
-Uma recriação front-end de páginas do YouTube, feita para praticar HTML, CSS e JavaScript.
+Uma recriação de páginas do YouTube, feita para praticar HTML, CSS, JavaScript e Laravel.
 
+[![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
 [![HTML5](https://img.shields.io/badge/HTML5-estrutura-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-estilos-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-tema interativo-F7DF1E?logo=javascript&logoColor=111)](https://developer.mozilla.org/docs/Web/JavaScript)
@@ -16,7 +17,7 @@ Uma recriação front-end de páginas do YouTube, feita para praticar HTML, CSS 
 
 ## Sobre o projeto
 
-Este projeto reproduz algumas partes da experiência visual do YouTube em duas páginas estáticas:
+Este projeto reproduz algumas partes da experiência visual do YouTube em duas páginas servidas pelo Laravel:
 
 - **Página inicial**: menu lateral e uma grade de recomendações com vídeos de NBA, programação, Dexter e *Breaking Bad*.
 - **Página de vídeo**: player incorporado, informações do canal, descrição e uma lista de recomendações sobre NBA.
@@ -38,60 +39,79 @@ O foco é o estudo de interfaces responsivas, organização de páginas e intera
 
 ### Páginas publicadas
 
+> Os links abaixo apontam para a versão estática anterior. GitHub Pages não executa PHP, então a versão em Laravel precisa de uma hospedagem com suporte a PHP.
+
 - [Página inicial — GitHub Pages](https://arthurrosa1.github.io/clone-youtube/)
 - [Página de vídeo — Vercel](https://clone-youtube-khaki.vercel.app/pi.html)
 
 ### Executar localmente
 
-O projeto não precisa de instalação de dependências nem de etapa de build.
+Requisitos: PHP 8.2+ e [Composer](https://getcomposer.org/). Não é necessário banco de dados nem Node.js.
 
-1. Clone o repositório:
+```bash
+git clone https://github.com/Arthurrosa1/clone-youtube.git
+cd clone-youtube
+composer setup      # instala dependências, cria o .env e gera a APP_KEY
+composer dev        # inicia o servidor em http://127.0.0.1:8000
+```
 
-   ```bash
-   git clone https://github.com/Arthurrosa1/clone-youtube.git
-   ```
+| Rota | Página |
+| --- | --- |
+| `/` | Página inicial com grade de vídeos |
+| `/video` | Página do player e recomendações de NBA |
 
-2. Abra a pasta `src` no VS Code.
-3. Inicie um servidor local, por exemplo, com a extensão **Live Server**.
-4. Abra `src/pi.html` para a página inicial ou `src/index.html` para a página do vídeo.
+Os endereços antigos `/pi.html` e `/index.html` redirecionam para as novas rotas.
 
-Também é possível abrir esses arquivos diretamente no navegador. Usar um servidor local é recomendado para manter um contexto consistente ao navegar entre as páginas.
+### Testes
+
+```bash
+composer test
+```
 
 ## Tecnologias
 
 | Tecnologia | Uso |
 | --- | --- |
-| HTML5 | Estrutura e conteúdo das páginas |
+| Laravel 12 (PHP) | Rotas, controllers e renderização das páginas |
+| Blade | Layout, componentes e templates das páginas |
 | CSS3 | Layout, responsividade, tipografia e temas |
 | JavaScript | Inicialização, alternância e persistência do tema |
 | Google Fonts (Roboto) | Tipografia da interface |
 | YouTube | Player incorporado, links e miniaturas externas |
-| GitHub Pages e Vercel | Publicação das páginas |
+| PHPUnit | Testes das páginas e rotas |
 
 ## Estrutura do projeto
 
 ```text
 clone-youtube/
-├── README.md
-└── src/
-    ├── index.html       # Página do player e recomendações de NBA
-    ├── pi.html          # Página inicial com grade de vídeos
-    ├── style.css        # Estilos da página de vídeo
-    ├── pi.css           # Estilos da página inicial
-    ├── theme.js         # Alternância e persistência do tema
-    └── images/          # Ícones, logos e imagens locais
+├── app/
+│   ├── Data/                     # Objetos Video, Channel e FeaturedVideo
+│   ├── Http/Controllers/         # HomeController e VideoController
+│   └── Repositories/
+│       └── VideoRepository.php   # Catálogo central dos vídeos exibidos
+├── public/
+│   ├── css/home.css              # Estilos da página inicial
+│   ├── css/video.css             # Estilos da página de vídeo
+│   ├── js/theme.js               # Alternância e persistência do tema
+│   └── images/                   # Ícones, logos e imagens locais
+├── resources/views/
+│   ├── components/               # Layout, cartões de vídeo, botão de tema, avatar
+│   ├── home.blade.php            # Página inicial
+│   └── video.blade.php           # Página do vídeo
+├── routes/web.php                # Definição das rotas
+└── tests/Feature/PagesTest.php   # Testes das páginas
 ```
 
 ## Melhorias possíveis
 
 - Tornar interativos os botões de curtir, compartilhar, download, inscrição e menu.
 - Implementar busca e filtros de vídeos dentro da própria página.
-- Centralizar os dados dos vídeos em uma estrutura reutilizável para facilitar manutenção.
 - Adicionar estados de carregamento e imagens alternativas se uma miniatura externa falhar.
 - Melhorar acessibilidade com navegação por teclado e testes com leitores de tela.
 - Avaliar o desempenho e a disponibilidade das dependências externas, como fontes e miniaturas.
 - Adicionar testes automatizados para a interface, os links e a persistência do tema.
-- Consolidar componentes visuais compartilhados entre as duas páginas.
+- Unificar o cabeçalho e os estilos das duas páginas em um único componente.
+- Mover o catálogo de vídeos para um banco de dados.
 
 ## Observações
 
