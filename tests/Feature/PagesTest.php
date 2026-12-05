@@ -15,6 +15,7 @@ class PagesTest extends TestCase
             ->assertSee('Copia do YouTube')
             ->assertSee('Vídeos que gostei')
             ->assertSee(asset('css/home.css'), false)
+            ->assertSee(asset('css/theme.css'), false)
             ->assertSee(asset('js/theme.js'), false);
 
         foreach (app(VideoRepository::class)->homeFeed() as $video) {

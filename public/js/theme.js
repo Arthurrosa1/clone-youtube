@@ -26,6 +26,10 @@ function randomizeProfileAvatar() {
     avatar.src = `data:image/svg+xml,${encodeURIComponent(portrait)}`;
 }
 
+const themeColors = { light: "#ffffff", dark: "#0f0f0f" };
+const themeTransitionMs = 450;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
 function updateThemeButton(button, isDark) {
     const nextTheme = isDark ? "claro" : "escuro";
     button.setAttribute("aria-label", `Ativar tema ${nextTheme}`);
@@ -33,33 +37,82 @@ function updateThemeButton(button, isDark) {
     button.setAttribute("aria-pressed", String(isDark));
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    randomizeProfileAvatar();
+function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
 
     const themeButton = document.querySelector(".theme-toggle");
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    const initialTheme = document.documentElement.dataset.theme;
+
+    if (themeButton) {
+        updateThemeButton(themeButton, theme === "dark");
+    }
 
     if (themeColor) {
-        themeColor.setAttribute("content", initialTheme === "dark" ? "#0f0f0f" : "#ffffff");
+        themeColor.setAttribute("content", themeColors[theme]);
     }
+}
 
-    if (!themeButton) {
-        return;
+// Revelação circular partindo do botão (Chrome, Edge, Safari 18+).
+function transitionWithReveal(theme, origin) {
+    const rect = origin.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    const transition = document.startViewTransition(() => applyTheme(theme));
+
+    transition.ready.then(() => {
+        document.documentElement.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            {
+                duration: themeTransitionMs + 100,
+                easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+                pseudoElement: "::view-transition-new(root)",
+            },
+        );
+    });
+}
+
+// Fallback: as cores mudam com transition CSS enquanto a classe estiver ativa.
+let fadeTimeout;
+
+function transitionWithFade(theme) {
+    const root = document.documentElement;
+
+    clearTimeout(fadeTimeout);
+    root.classList.add("theme-transition");
+    applyTheme(theme);
+
+    fadeTimeout = setTimeout(() => root.classList.remove("theme-transition"), themeTransitionMs);
+}
+
+function changeTheme(theme, origin) {
+    if (reducedMotion.matches) {
+        applyTheme(theme);
+    } else if (document.startViewTransition && origin) {
+        transitionWithReveal(theme, origin);
+    } else {
+        transitionWithFade(theme);
     }
+}
 
-    updateThemeButton(themeButton, initialTheme === "dark");
+document.addEventListener("DOMContentLoaded", () => {
+    randomizeProfileAvatar();
+    applyTheme(document.documentElement.dataset.theme);
 
-    themeButton.addEventListener("click", () => {
-        const isDark = document.documentElement.dataset.theme !== "dark";
-        const theme = isDark ? "dark" : "light";
+    const themeButton = document.querySelector(".theme-toggle");
 
-        document.documentElement.dataset.theme = theme;
+    themeButton?.addEventListener("click", () => {
+        const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+
         localStorage.setItem(themeStorageKey, theme);
-        updateThemeButton(themeButton, isDark);
+        changeTheme(theme, themeButton);
+    });
 
-        if (themeColor) {
-            themeColor.setAttribute("content", isDark ? "#0f0f0f" : "#ffffff");
+    // Sem escolha salva, acompanha o tema do sistema em tempo real.
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+        if (!localStorage.getItem(themeStorageKey)) {
+            changeTheme(event.matches ? "dark" : "light");
         }
     });
 });
