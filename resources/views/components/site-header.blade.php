@@ -1,8 +1,10 @@
-@props(['searchValue' => ''])
+{{-- inlineMenu: a página tem menu lateral fixo (home); senão o botão abre a gaveta. --}}
+@props(['searchValue' => '', 'inlineMenu' => false])
 
 <header class="header">
     <div class="header-left">
-        <button class="icon-button menu-button" type="button" aria-label="Abrir menu">
+        <button class="icon-button menu-button" type="button" aria-label="{{ $inlineMenu ? 'Recolher menu' : 'Abrir menu' }}"
+            aria-expanded="{{ $inlineMenu ? 'true' : 'false' }}" aria-controls="{{ $inlineMenu ? 'side-menu' : 'menu-drawer' }}" data-menu-toggle>
             <img src="{{ asset('images/menu.png') }}" alt="">
         </button>
         <a class="brand" href="{{ route('home') }}" aria-label="YouTube – início">

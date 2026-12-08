@@ -20,11 +20,11 @@ class VideoRepository
     public function __construct()
     {
         $this->channels = [
-            'nba' => new Channel('NBA', 'NBA', 'nba-badge', 'Canal NBA'),
-            'nba-brasil' => new Channel('NBA Brasil', 'NBA', 'nba-badge', 'Canal NBA Brasil'),
-            'augusto-galego' => new Channel('Augusto Galego', 'AG', 'programming-badge', 'Canal Augusto Galego'),
-            'dexter' => new Channel('Dexter', 'D', 'dexter-badge', 'Série Dexter'),
-            'breaking-bad' => new Channel('Breaking Bad', 'BB', 'breaking-bad-badge', 'Série Breaking Bad'),
+            'nba' => new Channel('NBA', 'NBA', 'nba-badge', 'Canal NBA', id: 'nba'),
+            'nba-brasil' => new Channel('NBA Brasil', 'NBA', 'nba-badge', 'Canal NBA Brasil', id: 'nba-brasil'),
+            'augusto-galego' => new Channel('Augusto Galego', 'AG', 'programming-badge', 'Canal Augusto Galego', id: 'augusto-galego'),
+            'dexter' => new Channel('Dexter', 'D', 'dexter-badge', 'Série Dexter', id: 'dexter'),
+            'breaking-bad' => new Channel('Breaking Bad', 'BB', 'breaking-bad-badge', 'Série Breaking Bad', id: 'breaking-bad'),
         ];
     }
 
@@ -84,7 +84,7 @@ class VideoRepository
             video: $this->video('T9Cbtg7tldw', 'GUI SANTOS NOS WARRIORS: TODAS AS CESTAS DO BRASILEIRO NA TEMPORADA 2024-25 DA NBA', 'nba-brasil'),
             channelLogo: 'images/nba.png',
             subscribers: '1,4 mi de inscritos',
-            likes: '2 mil',
+            likesCount: 2000,
             views: '90.234 visualizações',
             published: 'Estreou em 3 de jul. de 2025',
             description: 'Assista a todas as cestas do brasileiro Gui Santos na temporada 2024-25 da NBA, jogando pelo Golden '
