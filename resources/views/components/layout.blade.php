@@ -14,10 +14,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset($stylesheet) }}">
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/interactions.css') }}">
+    <script src="{{ asset('js/interactions.js') }}" defer></script>
 </head>
 
 <body>
     {{ $slot }}
+    <x-toast />
 </body>
 
 </html>
