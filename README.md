@@ -103,12 +103,14 @@ clone-youtube/
 │   └── Repositories/
 │       └── VideoRepository.php   # Catálogo central dos vídeos exibidos
 ├── public/
+│   ├── css/base.css              # Tokens de tema, reset e cabeçalho compartilhados
 │   ├── css/home.css              # Estilos da página inicial
 │   ├── css/video.css             # Estilos da página de vídeo
+│   ├── css/theme.css             # Ícones e transições da troca de tema
 │   ├── js/theme.js               # Alternância e persistência do tema
 │   └── images/                   # Ícones, logos e imagens locais
 ├── resources/views/
-│   ├── components/               # Layout, cartões de vídeo, botão de tema, avatar
+│   ├── components/               # Layout, cabeçalho, cartões de vídeo, botão de tema, avatar
 │   ├── home.blade.php            # Página inicial
 │   └── video.blade.php           # Página do vídeo
 ├── routes/web.php                # Definição das rotas
