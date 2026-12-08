@@ -27,7 +27,7 @@ O foco é o estudo de interfaces responsivas, organização de páginas e intera
 ## Funcionalidades atuais
 
 - Layout adaptável a telas menores.
-- Tipografia Roboto, carregada do Google Fonts.
+- Tipografia Roboto hospedada no próprio projeto (`public/fonts`), sem depender do Google Fonts.
 - Alternância entre tema claro e escuro nas duas páginas.
 - Preferência de tema salva no `localStorage` e compartilhada entre as páginas.
 - Tema inicial baseado na preferência do sistema, quando não há uma escolha salva.
@@ -89,7 +89,7 @@ composer test
 | Blade | Layout, componentes e templates das páginas |
 | CSS3 | Layout, responsividade, tipografia e temas |
 | JavaScript | Inicialização, alternância e persistência do tema |
-| Google Fonts (Roboto) | Tipografia da interface |
+| Roboto (fonte variável, licença OFL) | Tipografia da interface, servida de `public/fonts` |
 | YouTube | Player incorporado, links e miniaturas externas |
 | PHPUnit | Testes das páginas e rotas |
 
@@ -128,6 +128,7 @@ clone-youtube/
 
 ## Observações
 
-- A fonte, as miniaturas, os links e o player incorporado dependem de serviços externos e de uma conexão com a internet.
+- As miniaturas, os links e o player incorporado dependem de serviços externos e de uma conexão com a internet; a fonte é servida pelo próprio projeto. A avaliação de desempenho e disponibilidade dessas dependências está em [`docs/desempenho/relatorio-dependencias.md`](docs/desempenho/relatorio-dependencias.md).
+- `php artisan catalog:check-thumbnails` verifica se as miniaturas do catálogo ainda existem (vídeos removidos ou privados retornam 404); um workflow semanal roda o mesmo comando.
 - A reprodução incorporada pode estar sujeita às permissões e restrições definidas pelo YouTube ou pelo vídeo.
 - Este é um projeto de estudo independente e não é afiliado ao YouTube.

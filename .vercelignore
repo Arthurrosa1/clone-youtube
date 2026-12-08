@@ -5,3 +5,5 @@
 /storage/framework/cache/data/*
 /storage/framework/sessions/*
 /storage/framework/views/*
+/lighthouse-report
+/.lighthouseci
