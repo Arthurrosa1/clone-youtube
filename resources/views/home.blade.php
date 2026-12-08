@@ -13,15 +13,24 @@
     ];
 @endphp
 
-<x-layout title="Copia do YouTube" stylesheet="css/home.css">
+@php
+    $isFiltered = $query !== '' || $category !== null;
+    $resultLabel = $resultCount === 1 ? '1 vídeo encontrado' : $resultCount.' vídeos encontrados';
+@endphp
+
+<x-layout :title="$query !== '' ? $query.' – YouTube' : 'Copia do YouTube'" stylesheet="css/home.css">
     <header class="header">
         <img src="{{ asset('images/menu.png') }}" alt="Menu" class="logo-menu">
         <a href="{{ route('home') }}" aria-label="Início do YouTube">
             <img src="{{ asset('images/youtube.png') }}" alt="YouTube" class="logo">
         </a>
-        <form class="barra-pesquisa" action="https://www.youtube.com/results" method="get" role="search">
-            <input type="search" name="search_query" placeholder="Pesquisar" aria-label="Pesquisar">
-            <button type="submit" aria-label="Buscar no YouTube">
+        <form class="barra-pesquisa" action="{{ route('home') }}" method="get" role="search" data-video-search>
+            <input type="search" name="q" value="{{ $query }}" maxlength="100" placeholder="Pesquisar"
+                aria-label="Pesquisar vídeos" autocomplete="off">
+            @if ($category)
+                <input type="hidden" name="categoria" value="{{ $category->value }}">
+            @endif
+            <button type="submit" aria-label="Pesquisar">
                 <img src="https://cdn-icons-png.flaticon.com/512/622/622669.png" alt="">
             </button>
         </form>
@@ -42,9 +51,32 @@
         </nav>
 
         <main aria-label="Vídeos recomendados">
-            @foreach ($videos as $video)
-                <x-video-card :video="$video" />
-            @endforeach
+            <x-filter-chips :categories="$categories" :active="$category" :query="$query" />
+
+            <p class="search-status @unless ($isFiltered) visually-hidden @endunless" role="status"
+                data-search-status>{{ $isFiltered ? $resultLabel : '' }}</p>
+
+            <div class="video-grid">
+                @foreach ($videos as $video)
+                    <x-video-card :video="$video" :hidden="! in_array($video->id, $visibleIds, true)" />
+                @endforeach
+            </div>
+
+            <div class="search-empty" data-search-empty @if ($resultCount > 0) hidden @endif>
+                <p data-search-empty-message>{{ $query !== '' ? 'Nenhum vídeo encontrado para “'.$query.'”.' : 'Nenhum vídeo encontrado.' }}</p>
+                <div class="search-empty-actions">
+                    <a href="{{ route('home') }}" class="chip" data-search-clear>Limpar filtros</a>
+                    <a href="https://www.youtube.com/results?search_query={{ urlencode($query) }}"
+                        class="youtube-search-link" target="_blank" rel="noopener noreferrer"
+                        data-youtube-search @if ($query === '') hidden @endif>
+                        Pesquisar “<span data-search-term>{{ $query }}</span>” no YouTube
+                    </a>
+                </div>
+            </div>
         </main>
     </div>
+
+    @push('scripts')
+        <script src="{{ asset('js/search.js') }}" defer></script>
+    @endpush
 </x-layout>

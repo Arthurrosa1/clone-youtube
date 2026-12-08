@@ -9,5 +9,6 @@ final readonly class Channel
         public string $badge,
         public string $badgeClass,
         public string $badgeLabel,
+        public Category $category,
     ) {}
 }

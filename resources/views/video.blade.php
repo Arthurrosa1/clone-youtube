@@ -11,9 +11,9 @@
             </a>
         </div>
 
-        <form class="barra-pesquisa" action="https://www.youtube.com/results" method="get" role="search">
-            <input type="search" name="search_query" placeholder="Pesquisar" aria-label="Pesquisar">
-            <button class="search-button" type="submit" aria-label="Pesquisar no YouTube">
+        <form class="barra-pesquisa" action="{{ route('home') }}" method="get" role="search">
+            <input type="search" name="q" maxlength="100" placeholder="Pesquisar" aria-label="Pesquisar vídeos">
+            <button class="search-button" type="submit" aria-label="Pesquisar">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="10.8" cy="10.8" r="6.3"></circle>
                     <path d="m15.5 15.5 4.2 4.2"></path>
