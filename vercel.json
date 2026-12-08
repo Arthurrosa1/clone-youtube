@@ -8,6 +8,11 @@
         }
     },
     "routes": [
+        {
+            "src": "/fonts/(.*)",
+            "headers": { "cache-control": "public, max-age=31536000, immutable" },
+            "dest": "/fonts/$1"
+        },
         { "src": "/(css|js|images)/(.*)", "dest": "/$1/$2" },
         { "src": "/(favicon\\.ico|robots\\.txt)", "dest": "/$1" },
         { "src": "/(.*)", "dest": "/api/index.php" }
