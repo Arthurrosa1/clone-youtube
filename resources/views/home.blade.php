@@ -1,15 +1,17 @@
 @php
+    $noInicio = request()->routeIs('home') && ! request()->has('categoria');
+
     $menu = [
-        ['icon' => 'home.png', 'label' => 'Início'],
-        ['icon' => 'compass.png', 'label' => 'Explorar'],
-        ['icon' => 'youtube1.png', 'label' => 'Inscrições'],
-        ['icon' => 'disc.png', 'label' => 'YouTube Music'],
-        ['icon' => 'thumb-up.png', 'label' => 'Vídeos que gostei'],
-        ['icon' => 'clock.png', 'label' => 'Assistir mais tarde'],
-        ['icon' => 'down.png', 'label' => 'Download'],
-        ['icon' => 'film.png', 'label' => 'Filmes'],
-        ['icon' => 'book.png', 'label' => 'Aprender'],
-        ['icon' => 'award.png', 'label' => 'Esportes'],
+        ['icon' => 'home.png', 'label' => 'Início', 'href' => route('home'), 'current' => $noInicio],
+        ['icon' => 'compass.png', 'label' => 'Explorar', 'href' => '#'],
+        ['icon' => 'youtube1.png', 'label' => 'Inscrições', 'href' => '#'],
+        ['icon' => 'disc.png', 'label' => 'YouTube Music', 'href' => '#'],
+        ['icon' => 'thumb-up.png', 'label' => 'Vídeos que gostei', 'href' => '#'],
+        ['icon' => 'clock.png', 'label' => 'Assistir mais tarde', 'href' => '#'],
+        ['icon' => 'down.png', 'label' => 'Download', 'href' => '#'],
+        ['icon' => 'film.png', 'label' => 'Filmes', 'href' => '#'],
+        ['icon' => 'book.png', 'label' => 'Aprender', 'href' => '#'],
+        ['icon' => 'award.png', 'label' => 'Esportes', 'href' => route('home', ['categoria' => 'nba'])],
     ];
 @endphp
 
@@ -33,15 +35,21 @@
 
     <div class="container">
         <nav aria-label="Menu principal">
-            @foreach ($menu as $item)
-                <div class="logo-nav">
-                    <img src="{{ asset('images/'.$item['icon']) }}" alt="" class="logo-home">
-                    <p>{{ $item['label'] }}</p>
-                </div>
-            @endforeach
+            <ul class="nav-list">
+                @foreach ($menu as $item)
+                    <li>
+                        <a class="logo-nav" href="{{ $item['href'] }}" @if ($item['current'] ?? false) aria-current="page" @endif>
+                            <img src="{{ asset('images/'.$item['icon']) }}" alt="" class="logo-home">
+                            <span>{{ $item['label'] }}</span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
         </nav>
 
-        <main aria-label="Vídeos recomendados">
+        <main id="conteudo" tabindex="-1" aria-labelledby="titulo-pagina">
+            <h1 id="titulo-pagina" class="sr-only">Vídeos recomendados</h1>
+
             @foreach ($videos as $video)
                 <x-video-card :video="$video" />
             @endforeach

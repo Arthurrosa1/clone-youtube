@@ -1,0 +1,141 @@
+/*
+ * Acessibilidade compartilhada pelas duas páginas (spec 07, WCAG 2.2 AA).
+ * Carregado por último, depois do CSS da página e do theme.css.
+ */
+
+/* ---------- Tokens ---------- */
+
+:root {
+    /* Contorno de foco: ≥ 3:1 contra todos os fundos do tema (5,8:1 no branco, 4,6:1 em #e5e5e5). */
+    --focus-ring: #065fd4;
+    /* Borda de controles (campo de busca): ≥ 3:1 contra o fundo (3,45:1). */
+    --control-border: #8a8a8a;
+}
+
+html[data-theme="dark"] {
+    /* 7,4:1 em #0f0f0f; 4,1:1 em #3f3f3f. */
+    --focus-ring: #3ea6ff;
+    /* 3,8:1 em #121212. */
+    --control-border: #717171;
+}
+
+/* ---------- Utilitários ---------- */
+
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ---------- Pular para o conteúdo ---------- */
+
+.skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 8px;
+    left: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--primary-text);
+    color: var(--page-background);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+main[tabindex="-1"]:focus {
+    outline: none;
+}
+
+/* ---------- Foco visível ---------- */
+
+:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* O input da busca não tem contorno próprio: o formulário inteiro mostra o foco. */
+.barra-pesquisa {
+    border-color: var(--control-border);
+}
+
+.barra-pesquisa:focus-within {
+    border-color: var(--focus-ring);
+}
+
+.barra-pesquisa:has(input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* O formulário tem overflow: hidden; o contorno do botão fica para dentro para não ser cortado. */
+.barra-pesquisa button:focus-visible {
+    outline-offset: -4px;
+}
+
+/* ---------- Links que abrem em nova aba ---------- */
+
+.new-tab-icon {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.3em;
+    vertical-align: baseline;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+    opacity: 0.6;
+}
+
+/* ---------- Reflow (WCAG 1.4.10): página inicial sem rolagem horizontal até 320 px ---------- */
+
+.container > nav ~ main {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 0 16px;
+    min-width: 0;
+}
+
+.container > nav ~ main .video {
+    width: auto;
+}
+
+@media (max-width: 900px) {
+    .container:has(> nav) {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .container > nav {
+        width: auto;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+        padding: 0.5rem;
+        overflow-x: auto;
+    }
+
+    .container > nav .nav-list {
+        display: flex;
+        gap: 4px;
+    }
+
+    .container > nav .logo-nav {
+        white-space: nowrap;
+    }
+
+    .container > nav ~ main {
+        padding: 0 12px;
+    }
+}

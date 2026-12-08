@@ -34,7 +34,7 @@
     </header>
 
     <div class="container">
-        <main class="video-principal">
+        <main id="conteudo" class="video-principal" tabindex="-1">
             <div class="player">
                 <iframe
                     src="{{ $video->embedUrl() }}"
