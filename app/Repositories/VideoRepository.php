@@ -2,9 +2,11 @@
 
 namespace App\Repositories;
 
+use App\Data\Category;
 use App\Data\Channel;
 use App\Data\FeaturedVideo;
 use App\Data\Video;
+use Illuminate\Support\Str;
 
 /**
  * Catálogo estático de vídeos usado pelas páginas do clone.
@@ -20,12 +22,86 @@ class VideoRepository
     public function __construct()
     {
         $this->channels = [
-            'nba' => new Channel('NBA', 'NBA', 'nba-badge', 'Canal NBA', id: 'nba'),
-            'nba-brasil' => new Channel('NBA Brasil', 'NBA', 'nba-badge', 'Canal NBA Brasil', id: 'nba-brasil'),
-            'augusto-galego' => new Channel('Augusto Galego', 'AG', 'programming-badge', 'Canal Augusto Galego', id: 'augusto-galego'),
-            'dexter' => new Channel('Dexter', 'D', 'dexter-badge', 'Série Dexter', id: 'dexter'),
-            'breaking-bad' => new Channel('Breaking Bad', 'BB', 'breaking-bad-badge', 'Série Breaking Bad', id: 'breaking-bad'),
+            'nba' => new Channel('NBA', 'NBA', 'nba-badge', 'Canal NBA', Category::Nba, id: 'nba'),
+            'nba-brasil' => new Channel('NBA Brasil', 'NBA', 'nba-badge', 'Canal NBA Brasil', Category::Nba, id: 'nba-brasil'),
+            'augusto-galego' => new Channel('Augusto Galego', 'AG', 'programming-badge', 'Canal Augusto Galego', Category::Programacao, id: 'augusto-galego'),
+            'dexter' => new Channel('Dexter', 'D', 'dexter-badge', 'Série Dexter', Category::Series, id: 'dexter'),
+            'breaking-bad' => new Channel('Breaking Bad', 'BB', 'breaking-bad-badge', 'Série Breaking Bad', Category::Series, id: 'breaking-bad'),
         ];
+    }
+
+    /** Tamanho máximo aceito para o termo de busca. */
+    public const MAX_QUERY_LENGTH = 100;
+
+    /**
+     * Vídeos da página inicial que correspondem à busca e à categoria.
+     *
+     * A busca ignora maiúsculas e acentos, procura em título, canal e resumo
+     * e exige todos os termos. Sem termo e sem categoria, devolve o feed completo.
+     *
+     * @return list<Video>
+     */
+    public function search(?string $query = null, ?Category $category = null): array
+    {
+        $terms = self::terms($query);
+
+        return array_values(array_filter(
+            $this->homeFeed(),
+            fn (Video $video) => ($category === null || $video->channel->category === $category)
+                && self::matches($video, $terms),
+        ));
+    }
+
+    /**
+     * Texto pesquisável do vídeo (título, canal e resumo), já normalizado.
+     */
+    public static function searchableText(Video $video): string
+    {
+        return self::normalize(implode(' ', array_filter([
+            $video->title,
+            $video->channel->name,
+            $video->summary,
+        ])));
+    }
+
+    /**
+     * Remove acentos, converte para minúsculas e compacta os espaços.
+     */
+    public static function normalize(string $text): string
+    {
+        $text = mb_strtolower(Str::ascii($text));
+
+        return trim((string) preg_replace('/\s+/', ' ', $text));
+    }
+
+    /**
+     * @return list<string>
+     */
+    private static function terms(?string $query): array
+    {
+        if ($query === null) {
+            return [];
+        }
+
+        $query = self::normalize(mb_substr($query, 0, self::MAX_QUERY_LENGTH));
+
+        return $query === '' ? [] : explode(' ', $query);
+    }
+
+    /**
+     * @param  list<string>  $terms
+     */
+    private static function matches(Video $video, array $terms): bool
+    {
+        $text = self::searchableText($video);
+
+        foreach ($terms as $term) {
+            if (! str_contains($text, $term)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

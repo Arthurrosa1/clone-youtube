@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/interactions.css') }}">
     <script src="{{ asset('js/interactions.js') }}" defer></script>
+    @stack('scripts')
 </head>
 
 <body>

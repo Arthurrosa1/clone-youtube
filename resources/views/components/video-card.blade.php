@@ -1,6 +1,9 @@
-@props(['video', 'eager' => false, 'priority' => false])
+@props(['video', 'eager' => false, 'priority' => false, 'hidden' => false])
 
-<article class="video">
+<article {{ $attributes->class(['video']) }}
+    data-search="{{ \App\Repositories\VideoRepository::searchableText($video) }}"
+    data-category="{{ $video->channel->category->value }}"
+    @if ($hidden) hidden @endif>
     <a href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer">
         <x-thumbnail :video="$video" :eager="$eager" :priority="$priority" :alt="$video->thumbnailAlt"
             class="thumb-video" />
