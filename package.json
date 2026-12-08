@@ -1,0 +1,13 @@
+{
+    "name": "clone-youtube-tests",
+    "private": true,
+    "description": "Testes de navegador do clone do YouTube (Node só é necessário para estes testes).",
+    "scripts": {
+        "test:e2e": "playwright test",
+        "test:e2e:update": "playwright test --update-snapshots"
+    },
+    "devDependencies": {
+        "@axe-core/playwright": "^4.10.0",
+        "@playwright/test": "^1.50.0"
+    }
+}

@@ -1,5 +1,12 @@
 /vendor
 /node_modules
+/tests
+/test-results
+/playwright-report
+/blob-report
+/playwright.config.ts
+/package.json
+/package-lock.json
 .env
 /storage/logs/*
 /storage/framework/cache/data/*

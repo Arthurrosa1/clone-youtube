@@ -1,0 +1,75 @@
+name: Testes
+
+on:
+    push:
+    pull_request:
+
+jobs:
+    phpunit:
+        name: PHPUnit (PHP ${{ matrix.php }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ["8.2", "8.4"]
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php: ${{ matrix.php }}
+                  coverage: none
+
+            - name: Instalar dependências
+              run: composer install --no-interaction --prefer-dist --no-progress
+
+            - name: Preparar ambiente
+              run: |
+                  cp .env.example .env
+                  php artisan key:generate
+
+            - name: Rodar testes
+              run: composer test
+
+    e2e:
+        name: Playwright
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php: "8.4"
+                  coverage: none
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Instalar dependências PHP
+              run: composer install --no-interaction --prefer-dist --no-progress
+
+            - name: Preparar ambiente
+              run: |
+                  cp .env.example .env
+                  php artisan key:generate
+
+            - name: Instalar dependências Node
+              run: npm ci
+
+            - name: Instalar navegadores
+              run: npx playwright install --with-deps chromium webkit
+
+            - name: Rodar testes de navegador
+              run: npm run test:e2e
+
+            - name: Publicar relatório
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-report
+                  path: |
+                      playwright-report/
+                      test-results/
+                  retention-days: 14
