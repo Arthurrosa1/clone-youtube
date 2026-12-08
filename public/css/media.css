@@ -1,0 +1,150 @@
+/*
+ * Miniaturas e player: skeleton enquanto carregam e imagem alternativa se falharem.
+ * Compartilhado pelas duas páginas; o comportamento fica em js/media.js.
+ */
+
+.thumbnail-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--surface-background);
+    aspect-ratio: 16 / 9;
+}
+
+.thumbnail-wrap > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Skeleton (só com JS, para não esconder imagens sem ele) ---------- */
+
+html.js .thumbnail-wrap:not(.is-loaded),
+html.js .player:not(.is-loaded, .has-fallback) {
+    background-image: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgb(255 255 255 / 45%) 50%,
+        transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: media-shimmer 1.4s ease-in-out infinite;
+}
+
+html.js[data-theme="dark"] .thumbnail-wrap:not(.is-loaded),
+html.js[data-theme="dark"] .player:not(.is-loaded, .has-fallback) {
+    background-image: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgb(255 255 255 / 8%) 50%,
+        transparent 70%
+    );
+}
+
+html.js .player:not(.is-loaded, .has-fallback) {
+    background-color: var(--surface-background);
+}
+
+@keyframes media-shimmer {
+    from {
+        background-position: 150% 0;
+    }
+
+    to {
+        background-position: -50% 0;
+    }
+}
+
+html.js img[data-fallbacks],
+html.js .player iframe {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+html.js img[data-fallbacks].is-loaded,
+html.js .player.is-loaded iframe {
+    opacity: 1;
+}
+
+/* ---------- Imagem alternativa ---------- */
+
+.thumbnail-fallback-title {
+    display: none;
+}
+
+.thumbnail-wrap[data-fallback] .thumbnail-fallback-title {
+    position: absolute;
+    inset: auto 0 0;
+    display: -webkit-box;
+    overflow: hidden;
+    padding: 8px 10px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* A duração fica por cima do título alternativo. */
+.thumbnail-wrap[data-fallback] .duration {
+    z-index: 1;
+}
+
+/* ---------- Player indisponível ---------- */
+
+.player {
+    position: relative;
+}
+
+.player-fallback {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+}
+
+.player-fallback[hidden] {
+    display: none;
+}
+
+.player-fallback .thumbnail-wrap {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.player-fallback-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 75%);
+    font-size: 15px;
+    font-weight: 500;
+    transform: translate(-50%, -50%);
+}
+
+.player-fallback:hover .player-fallback-label,
+.player-fallback:focus-visible .player-fallback-label {
+    background: #c00;
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .thumbnail-wrap:not(.is-loaded),
+    html.js .player:not(.is-loaded, .has-fallback) {
+        background-image: none;
+        animation: none;
+    }
+
+    html.js img[data-fallbacks],
+    html.js .player iframe {
+        transition: none;
+    }
+}

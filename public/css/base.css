@@ -1,0 +1,265 @@
+/*
+ * Estilos compartilhados pelas duas páginas: tokens de tema, reset,
+ * cabeçalho (<x-site-header>), busca, botões de ícone e avatar.
+ * Carregado antes do CSS de cada página.
+ */
+
+/* ---------- Tokens de tema ---------- */
+
+:root {
+    color-scheme: light;
+    font-family: Roboto, Arial, sans-serif;
+    color: var(--primary-text);
+    background: var(--page-background);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    --page-background: #fff;
+    --primary-text: #0f0f0f;
+    --secondary-text: #606060;
+    --surface-background: #f2f2f2;
+    --surface-hover: #e5e5e5;
+    --search-background: #fff;
+    --border-color: #c6c6c6;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --page-background: #0f0f0f;
+    --primary-text: #f1f1f1;
+    --secondary-text: #aaa;
+    --surface-background: #272727;
+    --surface-hover: #3f3f3f;
+    --search-background: #121212;
+    --border-color: #303030;
+}
+
+/* ---------- Reset ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--page-background);
+    color: var(--primary-text);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.header {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr minmax(260px, 600px) 1fr;
+    align-items: center;
+    gap: 32px;
+    height: 64px;
+    padding: 0 24px;
+    background: var(--page-background);
+}
+
+.header-left,
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.header-left {
+    gap: 16px;
+}
+
+.header-actions {
+    justify-content: flex-end;
+    gap: 18px;
+}
+
+.icon-button {
+    display: inline-grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.icon-button:hover {
+    background: var(--surface-background);
+}
+
+.menu-button img,
+.header-action img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    display: block;
+    width: 96px;
+    height: auto;
+}
+
+.logo-usuario {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ---------- Busca ---------- */
+
+.barra-pesquisa {
+    display: flex;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    background: var(--search-background);
+    box-shadow: inset 0 1px 2px var(--surface-background);
+}
+
+.barra-pesquisa:focus-within {
+    border-color: #1c62b9;
+    box-shadow: inset 1px 1px 2px var(--surface-background);
+}
+
+.barra-pesquisa input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 16px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--primary-text);
+    font-size: 16px;
+}
+
+.barra-pesquisa input::placeholder {
+    color: var(--secondary-text);
+}
+
+.barra-pesquisa input::-webkit-search-cancel-button {
+    cursor: pointer;
+}
+
+.search-button {
+    display: grid;
+    flex: 0 0 64px;
+    place-items: center;
+    border: 0;
+    border-left: 1px solid var(--border-color);
+    background: var(--surface-background);
+    cursor: pointer;
+}
+
+.search-button:hover {
+    background: var(--surface-hover);
+}
+
+.search-button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--primary-text);
+    stroke-linecap: round;
+    stroke-width: 1.8;
+}
+
+/* ---------- Tema escuro ---------- */
+
+html[data-theme="dark"] .menu-button img,
+html[data-theme="dark"] .header-action img {
+    filter: invert(1);
+}
+
+html[data-theme="dark"] .brand .logo {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* ---------- Telas pequenas ---------- */
+
+@media (max-width: 620px) {
+    .header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        height: 56px;
+        padding: 0 12px;
+    }
+
+    .header-left {
+        gap: 8px;
+    }
+
+    .menu-button {
+        width: 36px;
+        height: 36px;
+        padding: 7px;
+    }
+
+    .logo {
+        width: 82px;
+    }
+
+    .barra-pesquisa {
+        height: 36px;
+    }
+
+    .barra-pesquisa input {
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    .search-button {
+        flex-basis: 42px;
+    }
+
+    .header-actions {
+        gap: 4px;
+    }
+
+    .header-action {
+        display: none;
+    }
+
+    .logo-usuario {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* ---------- Texto só para leitores de tela (única definição do projeto) ---------- */
+
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clip: rect(0 0 0 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}

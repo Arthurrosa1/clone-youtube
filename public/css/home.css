@@ -1,134 +1,7 @@
-:root {
-    color-scheme: light;
-    font-family: Roboto, Arial, sans-serif;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    --page-background: #fff;
-    --primary-text: #0f0f0f;
-    --secondary-text: #606060;
-    --surface-background: #f5f5f5;
-    --search-background: #fff;
-    --border-color: #ccc;
-}
-
-html[data-theme="dark"] {
-    color-scheme: dark;
-    --page-background: #0f0f0f;
-    --primary-text: #f1f1f1;
-    --secondary-text: #aaa;
-    --surface-background: #272727;
-    --search-background: #121212;
-    --border-color: #303030;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-width: 320px;
-    background: var(--page-background);
-    color: var(--primary-text);
-    font-family: Roboto, Arial, sans-serif;
-}
-
-button,
-input {
-    font: inherit;
-}
-
-header {
-    background-color: var(--page-background);
-    background-position: center;
-    background-size: cover;
-    color: var(--primary-text);
-    padding: 5px 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    width: 100px;
-    height: auto;
-}
-
-.barra-pesquisa {
-    width: 100%;
-    max-width: 600px;
-    height: 40px;
-    margin: 20px auto;
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    background-color: var(--search-background);
-    padding: 0 10px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-.barra-pesquisa input {
-    flex: 1;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    padding: 5px 10px;
-    background: transparent;
-    color: var(--primary-text);
-}
-
-.barra-pesquisa input::placeholder {
-    color: var(--secondary-text);
-}
-
-.barra-pesquisa button {
-    display: grid;
-    width: 52px;
-    flex: 0 0 52px;
-    place-items: center;
-    border: 0;
-    border-left: 1px solid var(--border-color);
-    background: var(--surface-background);
-    cursor: pointer;
-}
-
-.barra-pesquisa button img {
-    width: 20px;
-    height: 20px;
-}
-
-.logo-video,
-.logo-notificacao,
-.logo-menu {
-    margin-right: 1rem;
-}
-
-.logo-usuario {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    margin-right: 10px;
-}
-
-.theme-toggle {
-    display: grid;
-    flex: 0 0 40px;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    margin-right: 1rem;
-    padding: 8px;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--primary-text);
-    cursor: pointer;
-}
-
-.theme-toggle:hover {
-    background: var(--surface-background);
-}
+/*
+ * Estilos específicos da página inicial (menu lateral e grade de vídeos).
+ * Tokens, reset e cabeçalho ficam em base.css.
+ */
 
 .container {
     display: flex;
@@ -146,10 +19,29 @@ nav {
     margin-right: 5rem;
 }
 
-.logo-nav{
+.logo-nav {
     display: flex;
     align-items: center;
+    min-height: 48px;
     margin-bottom: .125rem;
+    padding: 0 8px;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.logo-nav:hover,
+.logo-nav[aria-current="page"] {
+    background: var(--page-background);
+}
+
+.logo-nav[aria-current="page"] {
+    font-weight: 500;
+}
+
+html[data-theme="dark"] .logo-nav:hover,
+html[data-theme="dark"] .logo-nav[aria-current="page"] {
+    background: var(--surface-background);
 }
 
 .logo-home {
@@ -159,18 +51,95 @@ nav {
 }
 
 main {
-    display: grid;
-    flex-direction: column;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
     flex: 1;
+    min-width: 0;
+    padding-right: 24px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+/* ---------- Busca e filtros ---------- */
+
+.filter-chips {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.filter-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--surface-background);
+    color: var(--primary-text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.chip:hover {
+    background: var(--border-color);
+}
+
+.chip[aria-current="true"] {
+    background: var(--primary-text);
+    color: var(--page-background);
+}
+
+.search-status {
+    margin: 12px 0 0;
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.search-empty {
+    padding: 48px 0;
+    text-align: center;
+}
+
+.search-empty p {
+    margin: 0 0 16px;
+    font-size: 16px;
+}
+
+.search-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.youtube-search-link {
+    color: #065fd4;
+    font-size: 14px;
+}
+
+html[data-theme="dark"] .youtube-search-link {
+    color: #3ea6ff;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 .video {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: 300px;
     margin: 15px 0px 5px 0px;
-    font-family: Roboto, Arial, sans-serif;
 }
 
 .thumb-video {
@@ -180,7 +149,7 @@ main {
     object-fit: cover;
 }
 
-.video > a:first-child {
+.video > .thumbnail-wrap {
     display: block;
     width: 100%;
     overflow: hidden;
@@ -232,10 +201,36 @@ main {
     flex-direction: column;
 }
 
-.descricao-video h3 {
+.descricao-video h2 {
     margin: 0;
     font-size: 14px;
     font-weight: 600;
+}
+
+/* Padrão "block link": o link do título cobre o cartão inteiro. */
+.video-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.video-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+}
+
+.video:hover .video-link {
+    text-decoration: underline;
+}
+
+.video-link:focus-visible {
+    outline: none;
+}
+
+.video-link:focus-visible::after {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
 }
 
 .descricao-video p {
@@ -244,22 +239,41 @@ main {
     font-size: 13px;
 }
 
-html[data-theme="dark"] .logo-menu,
-html[data-theme="dark"] .logo-video,
-html[data-theme="dark"] .logo-notificacao,
-html[data-theme="dark"] .logo-home,
-html[data-theme="dark"] .barra-pesquisa button img {
+html[data-theme="dark"] .logo-home {
     filter: invert(1);
-}
-
-html[data-theme="dark"] .logo {
-    filter: invert(1) hue-rotate(180deg);
 }
 
 html[data-theme="dark"] nav {
     background: var(--page-background);
 }
 
-html[data-theme="dark"] .barra-pesquisa button:hover {
-    background: #3f3f3f;
+/* ---------- Menu lateral recolhível (spec 03) ---------- */
+
+.container > .side-menu {
+    flex: 0 0 auto;
+}
+
+html[data-menu-collapsed] .container > .side-menu {
+    width: 72px;
+    min-width: 72px;
+    margin-right: 2rem;
+}
+
+html[data-menu-collapsed] .container > .side-menu .logo-nav {
+    justify-content: center;
+    padding: 0;
+}
+
+html[data-menu-collapsed] .container > .side-menu .logo-nav span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+@media (max-width: 1199px) {
+    .container > .side-menu {
+        display: none;
+    }
 }

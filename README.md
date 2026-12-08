@@ -27,7 +27,7 @@ O foco é o estudo de interfaces responsivas, organização de páginas e intera
 ## Funcionalidades atuais
 
 - Layout adaptável a telas menores.
-- Tipografia Roboto, carregada do Google Fonts.
+- Tipografia Roboto hospedada no próprio projeto (`public/fonts`), sem depender do Google Fonts.
 - Alternância entre tema claro e escuro nas duas páginas.
 - Preferência de tema salva no `localStorage` e compartilhada entre as páginas.
 - Tema inicial baseado na preferência do sistema, quando não há uma escolha salva.
@@ -46,7 +46,7 @@ O foco é o estudo de interfaces responsivas, organização de páginas e intera
 
 ### Executar localmente
 
-Requisitos: PHP 8.2+ e [Composer](https://getcomposer.org/). Não é necessário banco de dados nem Node.js.
+Requisitos: PHP 8.2+ e [Composer](https://getcomposer.org/). Não é necessário banco de dados; o Node.js só é usado nos testes de navegador.
 
 ```bash
 git clone https://github.com/Arthurrosa1/clone-youtube.git
@@ -77,9 +77,25 @@ Configuração no painel da Vercel:
 
 ### Testes
 
+Testes do servidor (HTML das páginas, links e catálogo de vídeos), com PHPUnit:
+
 ```bash
 composer test
 ```
+
+Testes de navegador (interface, navegação, tema e screenshots), com [Playwright](https://playwright.dev/). O Node.js 18+ só é necessário para estes testes; o projeto em si continua rodando apenas com PHP.
+
+```bash
+npm install
+npx playwright install --with-deps chromium   # uma vez; o WebKit é opcional
+npm run test:e2e                              # sobe o servidor sozinho na porta 8123
+npm run test:e2e:update                       # regenera os screenshots de referência
+E2E_WEBKIT=1 npm run test:e2e                 # inclui o WebKit (sempre ativo no CI)
+```
+
+Os testes não acessam a internet: miniaturas, fontes e o player do YouTube são respondidos localmente. Os screenshots de referência ficam em `tests/e2e/__screenshots__` e dependem do sistema operacional e das fontes instaladas; se mudar de máquina, regenere-os.
+
+O GitHub Actions (`.github/workflows/tests.yml`) roda as duas suítes a cada push e pull request.
 
 ## Tecnologias
 
@@ -89,9 +105,11 @@ composer test
 | Blade | Layout, componentes e templates das páginas |
 | CSS3 | Layout, responsividade, tipografia e temas |
 | JavaScript | Inicialização, alternância e persistência do tema |
-| Google Fonts (Roboto) | Tipografia da interface |
+| Roboto (fonte variável, licença OFL) | Tipografia da interface, servida de `public/fonts` |
 | YouTube | Player incorporado, links e miniaturas externas |
-| PHPUnit | Testes das páginas e rotas |
+| PHPUnit | Testes das páginas, rotas e links |
+| Playwright | Testes de navegador: tema, navegação e screenshots |
+| GitHub Actions | Execução dos testes a cada push e pull request |
 
 ## Estrutura do projeto
 
@@ -103,16 +121,22 @@ clone-youtube/
 │   └── Repositories/
 │       └── VideoRepository.php   # Catálogo central dos vídeos exibidos
 ├── public/
+│   ├── css/base.css              # Tokens de tema, reset e cabeçalho compartilhados
 │   ├── css/home.css              # Estilos da página inicial
 │   ├── css/video.css             # Estilos da página de vídeo
+│   ├── css/theme.css             # Ícones e transições da troca de tema
 │   ├── js/theme.js               # Alternância e persistência do tema
 │   └── images/                   # Ícones, logos e imagens locais
 ├── resources/views/
-│   ├── components/               # Layout, cartões de vídeo, botão de tema, avatar
+│   ├── components/               # Layout, cabeçalho, cartões de vídeo, botão de tema, avatar
 │   ├── home.blade.php            # Página inicial
 │   └── video.blade.php           # Página do vídeo
 ├── routes/web.php                # Definição das rotas
-└── tests/Feature/PagesTest.php   # Testes das páginas
+├── tests/
+│   ├── Feature/                  # PagesTest e LinksTest (PHPUnit)
+│   └── e2e/                      # Testes de navegador (Playwright)
+├── playwright.config.ts          # Configuração do Playwright
+└── .github/workflows/tests.yml   # CI
 ```
 
 ## Melhorias possíveis
@@ -128,6 +152,7 @@ clone-youtube/
 
 ## Observações
 
-- A fonte, as miniaturas, os links e o player incorporado dependem de serviços externos e de uma conexão com a internet.
+- As miniaturas, os links e o player incorporado dependem de serviços externos e de uma conexão com a internet; a fonte é servida pelo próprio projeto. A avaliação de desempenho e disponibilidade dessas dependências está em [`docs/desempenho/relatorio-dependencias.md`](docs/desempenho/relatorio-dependencias.md).
+- `php artisan catalog:check-thumbnails` verifica se as miniaturas do catálogo ainda existem (vídeos removidos ou privados retornam 404); um workflow semanal roda o mesmo comando.
 - A reprodução incorporada pode estar sujeita às permissões e restrições definidas pelo YouTube ou pelo vídeo.
 - Este é um projeto de estudo independente e não é afiliado ao YouTube.

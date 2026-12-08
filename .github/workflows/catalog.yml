@@ -1,0 +1,33 @@
+name: Catálogo — miniaturas
+
+# Detecta vídeos removidos ou privados: o i.ytimg.com responde 404 para a miniatura deles.
+on:
+  schedule:
+    - cron: "0 9 * * 1" # segundas, 06:00 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-thumbnails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - name: Instalar dependências
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Preparar .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Verificar miniaturas
+        run: php artisan catalog:check-thumbnails
