@@ -1,10 +1,9 @@
-@props(['video'])
+@props(['video', 'eager' => false])
 
 <a class="video-recomendado" href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer">
-    <span class="thumbnail-wrap">
-        <img src="{{ $video->thumbnailUrl() }}" alt="" class="video-recomendado-img">
+    <x-thumbnail :video="$video" :eager="$eager" class="video-recomendado-img">
         <span class="duration">{{ $video->duration }}</span>
-    </span>
+    </x-thumbnail>
     <span class="title">
         <span class="video-title">{{ $video->title }}</span>
         <span class="channel-name">{{ $video->channel->name }}</span>

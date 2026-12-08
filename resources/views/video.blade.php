@@ -5,13 +5,18 @@
 
     <div class="container">
         <main class="video-principal">
-            <div class="player">
+            <div class="player" data-player>
                 <iframe
                     src="{{ $video->embedUrl() }}"
                     title="{{ $video->title }}"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen></iframe>
+                {{-- Mostrado por media.js se o player não carregar a tempo. --}}
+                <a class="player-fallback" href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer" hidden>
+                    <x-thumbnail :video="$video" class="player-fallback-img" />
+                    <span class="player-fallback-label">Assistir no YouTube</span>
+                </a>
             </div>
 
             <h1>{{ $video->title }}</h1>
@@ -54,7 +59,7 @@
             <h2 class="recomendados-heading">A seguir</h2>
 
             @foreach ($recommendations as $recommendation)
-                <x-recommended-video :video="$recommendation" />
+                <x-recommended-video :video="$recommendation" :eager="$loop->index < 2" />
             @endforeach
         </aside>
     </div>

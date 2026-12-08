@@ -9,6 +9,8 @@
     <meta name="theme-color" content="#ffffff">
     <title>{{ $title }}</title>
     <script src="{{ asset('js/theme.js') }}"></script>
+    {{-- Sem defer: precisa registrar os listeners antes das imagens começarem a carregar. --}}
+    <script src="{{ asset('js/media.js') }}"></script>
     {{-- Roboto hospedada localmente (variável, subconjunto latin): ver docs/desempenho/relatorio-dependencias.md --}}
     <link rel="preload" href="{{ asset('fonts/roboto-latin-v51.woff2') }}" as="font" type="font/woff2" crossorigin>
     <style>
@@ -24,6 +26,7 @@
     </style>
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
     <link rel="stylesheet" href="{{ asset($stylesheet) }}">
+    <link rel="stylesheet" href="{{ asset('css/media.css') }}">
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
 </head>
 
