@@ -28,4 +28,19 @@ final readonly class Video
     {
         return 'https://i.ytimg.com/vi/'.$this->id.'/hqdefault.jpg';
     }
+
+    /**
+     * Imagens tentadas, em ordem, se a miniatura principal falhar
+     * (erro de rede ou o placeholder cinza de 120×90 que o YouTube
+     * devolve para vídeos removidos). A última é sempre local.
+     *
+     * @return list<string>
+     */
+    public function thumbnailFallbacks(): array
+    {
+        return [
+            'https://i.ytimg.com/vi/'.$this->id.'/mqdefault.jpg',
+            asset('images/thumbnail-fallback.svg'),
+        ];
+    }
 }

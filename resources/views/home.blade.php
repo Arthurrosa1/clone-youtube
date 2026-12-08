@@ -43,7 +43,8 @@
 
         <main aria-label="Vídeos recomendados">
             @foreach ($videos as $video)
-                <x-video-card :video="$video" />
+                {{-- As primeiras ficam acima da dobra: carregam já, e a primeira é candidata a LCP. --}}
+                <x-video-card :video="$video" :eager="$loop->index < 4" :priority="$loop->first" />
             @endforeach
         </main>
     </div>

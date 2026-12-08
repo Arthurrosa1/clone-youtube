@@ -1,8 +1,9 @@
-@props(['video'])
+@props(['video', 'eager' => false, 'priority' => false])
 
 <article class="video">
     <a href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer">
-        <img src="{{ $video->thumbnailUrl() }}" alt="{{ $video->thumbnailAlt }}" class="thumb-video">
+        <x-thumbnail :video="$video" :eager="$eager" :priority="$priority" :alt="$video->thumbnailAlt"
+            class="thumb-video" />
     </a>
     <div class="info-video">
         <span class="logo-canal channel-badge {{ $video->channel->badgeClass }}"
