@@ -16,7 +16,7 @@
 
             <x-filter-chips :categories="$categories" :active="$category" :query="$query" />
 
-            <p class="search-status @unless ($isFiltered) visually-hidden @endunless" role="status"
+            <p class="search-status @unless ($isFiltered) sr-only @endunless" role="status"
                 data-search-status>{{ $isFiltered ? $resultLabel : '' }}</p>
 
             <div class="video-grid">

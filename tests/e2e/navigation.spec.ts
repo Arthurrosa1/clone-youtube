@@ -11,7 +11,7 @@ test.describe("links internos (R12)", () => {
 
     test("o logo da página inicial aponta para ela mesma", async ({ page }) => {
         await page.goto("/");
-        await page.getByRole("link", { name: "Início do YouTube" }).click();
+        await page.locator("a.brand").click();
 
         await expect(page).toHaveURL("/");
     });

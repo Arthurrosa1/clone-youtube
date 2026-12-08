@@ -55,7 +55,7 @@
 
         const filtered = query !== "" || category !== "";
         status.textContent = filtered ? `${count} ${count === 1 ? "vídeo encontrado" : "vídeos encontrados"}` : "";
-        status.classList.toggle("visually-hidden", !filtered);
+        status.classList.toggle("sr-only", !filtered);
 
         empty.hidden = count > 0;
         emptyMessage.textContent = query ? `Nenhum vídeo encontrado para “${query}”.` : "Nenhum vídeo encontrado.";
