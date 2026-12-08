@@ -6,7 +6,7 @@
     <x-side-menu drawer id="menu-drawer" />
 
     <div class="container">
-        <main class="video-principal">
+        <main id="conteudo" class="video-principal" tabindex="-1">
             <div class="player" data-player>
                 <iframe
                     src="{{ $video->embedUrl() }}"
@@ -17,7 +17,7 @@
                 {{-- Mostrado por media.js se o player não carregar a tempo. --}}
                 <a class="player-fallback" href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer" hidden>
                     <x-thumbnail :video="$video" class="player-fallback-img" />
-                    <span class="player-fallback-label">Assistir no YouTube</span>
+                    <span class="player-fallback-label">Assistir no YouTube<x-new-tab-hint /></span>
                 </a>
             </div>
 

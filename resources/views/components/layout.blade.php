@@ -28,12 +28,15 @@
     <link rel="stylesheet" href="{{ asset($stylesheet) }}">
     <link rel="stylesheet" href="{{ asset('css/media.css') }}">
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/a11y.css') }}">
     <link rel="stylesheet" href="{{ asset('css/interactions.css') }}">
     <script src="{{ asset('js/interactions.js') }}" defer></script>
     @stack('scripts')
 </head>
 
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     {{ $slot }}
     <x-toast />
 </body>

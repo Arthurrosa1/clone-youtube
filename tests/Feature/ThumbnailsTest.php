@@ -37,7 +37,8 @@ class ThumbnailsTest extends TestCase
             $this->assertSame($index < 4 ? 'eager' : 'lazy', $img->getAttribute('loading'));
             $this->assertSame($index === 0 ? 'high' : '', $img->getAttribute('fetchpriority'));
             $this->assertSame($videos[$index]->thumbnailFallbacks(), json_decode($img->getAttribute('data-fallbacks'), true));
-            $this->assertSame($videos[$index]->thumbnailAlt, $img->getAttribute('alt'));
+            // Decorativa: o título do cartão já nomeia o link (spec 07).
+            $this->assertSame('', $img->getAttribute('alt'));
         }
     }
 

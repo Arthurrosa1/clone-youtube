@@ -112,8 +112,6 @@ class LinksTest extends TestCase
 
     public function test_pages_declare_portuguese_language(): void
     {
-        $this->markTestSkipped('Depende da spec 07 (R1): hoje o locale padrão é "en" quando APP_LOCALE não está definida.');
-
         foreach (['/', '/video'] as $uri) {
             $this->get($uri)->assertSee('<html lang="pt-BR">', false);
         }

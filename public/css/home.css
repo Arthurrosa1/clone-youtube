@@ -22,7 +22,26 @@ nav {
 .logo-nav {
     display: flex;
     align-items: center;
+    min-height: 48px;
     margin-bottom: .125rem;
+    padding: 0 8px;
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.logo-nav:hover,
+.logo-nav[aria-current="page"] {
+    background: var(--page-background);
+}
+
+.logo-nav[aria-current="page"] {
+    font-weight: 500;
+}
+
+html[data-theme="dark"] .logo-nav:hover,
+html[data-theme="dark"] .logo-nav[aria-current="page"] {
+    background: var(--surface-background);
 }
 
 .logo-home {
@@ -127,6 +146,7 @@ html[data-theme="dark"] .youtube-search-link {
 }
 
 .video {
+    position: relative;
     display: flex;
     flex-direction: column;
     width: 300px;
@@ -140,7 +160,7 @@ html[data-theme="dark"] .youtube-search-link {
     object-fit: cover;
 }
 
-.video > a:first-child {
+.video > .thumbnail-wrap {
     display: block;
     width: 100%;
     overflow: hidden;
@@ -192,10 +212,36 @@ html[data-theme="dark"] .youtube-search-link {
     flex-direction: column;
 }
 
-.descricao-video h3 {
+.descricao-video h2 {
     margin: 0;
     font-size: 14px;
     font-weight: 600;
+}
+
+/* Padrão "block link": o link do título cobre o cartão inteiro. */
+.video-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.video-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+}
+
+.video:hover .video-link {
+    text-decoration: underline;
+}
+
+.video-link:focus-visible {
+    outline: none;
+}
+
+.video-link:focus-visible::after {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 4px;
 }
 
 .descricao-video p {
@@ -229,7 +275,7 @@ html[data-menu-collapsed] .container > .side-menu .logo-nav {
     padding: 0;
 }
 
-html[data-menu-collapsed] .container > .side-menu p {
+html[data-menu-collapsed] .container > .side-menu .logo-nav span {
     position: absolute;
     width: 1px;
     height: 1px;

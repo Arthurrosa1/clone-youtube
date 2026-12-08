@@ -182,6 +182,12 @@ html[data-theme="dark"] .toast {
 
 /* ---------- Menu lateral ---------- */
 
+.nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 .side-menu .logo-nav {
     display: flex;
     align-items: center;
@@ -191,7 +197,7 @@ html[data-theme="dark"] .toast {
     border-radius: 10px;
 }
 
-.side-menu .logo-nav p {
+.side-menu .logo-nav span {
     margin: 0;
     overflow: hidden;
     font-size: 14px;

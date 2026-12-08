@@ -11,7 +11,9 @@
     <div class="container">
         <x-side-menu id="side-menu" />
 
-        <main aria-label="Vídeos recomendados">
+        <main id="conteudo" tabindex="-1" aria-labelledby="titulo-pagina">
+            <h1 id="titulo-pagina" class="sr-only">Vídeos recomendados</h1>
+
             <x-filter-chips :categories="$categories" :active="$category" :query="$query" />
 
             <p class="search-status @unless ($isFiltered) visually-hidden @endunless" role="status"
@@ -32,7 +34,7 @@
                     <a href="https://www.youtube.com/results?search_query={{ urlencode($query) }}"
                         class="youtube-search-link" target="_blank" rel="noopener noreferrer"
                         data-youtube-search @if ($query === '') hidden @endif>
-                        Pesquisar “<span data-search-term>{{ $query }}</span>” no YouTube
+                        Pesquisar “<span data-search-term>{{ $query }}</span>” no YouTube<x-new-tab-hint />
                     </a>
                 </div>
             </div>
