@@ -17,8 +17,11 @@ jobs:
 
             - uses: shivammathur/setup-php@v2
               with:
-                  php: ${{ matrix.php }}
+                  php-version: ${{ matrix.php }}
                   coverage: none
+
+            - name: Conferir versão do PHP
+              run: php -v
 
             - name: Instalar dependências
               run: composer install --no-interaction --prefer-dist --no-progress
@@ -39,13 +42,16 @@ jobs:
 
             - uses: shivammathur/setup-php@v2
               with:
-                  php: "8.4"
+                  php-version: "8.4"
                   coverage: none
 
             - uses: actions/setup-node@v4
               with:
                   node-version: 22
                   cache: npm
+
+            - name: Conferir versão do PHP
+              run: php -v
 
             - name: Instalar dependências PHP
               run: composer install --no-interaction --prefer-dist --no-progress
