@@ -19,21 +19,22 @@ Uma recriação de páginas do YouTube, feita para praticar HTML, CSS, JavaScrip
 
 Este projeto reproduz algumas partes da experiência visual do YouTube em duas páginas servidas pelo Laravel:
 
-- **Página inicial**: menu lateral e uma grade de recomendações com vídeos de NBA, programação, Dexter e *Breaking Bad*.
+- **Página inicial**: menu lateral, busca, filtros por categoria e uma grade de recomendações com vídeos de NBA, programação, Dexter e *Breaking Bad*.
 - **Página de vídeo**: player incorporado, informações do canal, descrição e uma lista de recomendações sobre NBA.
 
 O foco é o estudo de interfaces responsivas, organização de páginas e interações simples no navegador — não é uma implementação completa dos serviços ou da API do YouTube.
 
 ## Funcionalidades atuais
 
-- Layout adaptável a telas menores.
-- Tipografia Roboto hospedada no próprio projeto (`public/fonts`), sem depender do Google Fonts.
-- Alternância entre tema claro e escuro nas duas páginas.
-- Preferência de tema salva no `localStorage` e compartilhada entre as páginas.
-- Tema inicial baseado na preferência do sistema, quando não há uma escolha salva.
-- Busca que encaminha a consulta ao YouTube.
-- Links para os vídeos recomendados e player incorporado na página de vídeo.
-- Miniaturas de vídeo carregadas do YouTube.
+- **Cabeçalho único** nas duas páginas, com estilos de base compartilhados (`base.css`).
+- **Busca e filtros na própria página**: a busca ignora acentos e maiúsculas e procura em título, canal e resumo. Chips filtram por NBA, Programação e Séries. O resultado aparece enquanto se digita, a URL acompanha (`/?q=…&categoria=…`) e tudo funciona também sem JavaScript.
+- **Botões interativos** na página de vídeo: gostei/não gostei, inscrição (com confirmação ao cancelar), compartilhar (compartilhamento do sistema, área de transferência ou caixa com o link) e download simulado. O estado fica salvo no `localStorage`.
+- **Menu lateral** que recolhe em telas largas e vira gaveta em telas menores e na página de vídeo.
+- **Miniaturas resilientes**: espaço reservado, carregamento sob demanda, animação enquanto carregam e imagem alternativa local se a do YouTube falhar.
+- **Acessibilidade** (meta: WCAG 2.2 AA): link "Pular para o conteúdo", foco visível, navegação por teclado, `lang="pt-BR"`, aviso de links que abrem em nova aba e contraste revisado.
+- **Tema claro e escuro**, com a escolha salva no `localStorage` e compartilhada entre as páginas; sem escolha salva, segue a preferência do sistema.
+- **Roboto hospedada no próprio projeto** (`public/fonts`), sem depender do Google Fonts.
+- Layout adaptável a telas a partir de 320 px.
 
 ## Como acessar
 
@@ -83,7 +84,7 @@ Testes do servidor (HTML das páginas, links e catálogo de vídeos), com PHPUni
 composer test
 ```
 
-Testes de navegador (interface, navegação, tema e screenshots), com [Playwright](https://playwright.dev/). O Node.js 18+ só é necessário para estes testes; o projeto em si continua rodando apenas com PHP.
+Testes de navegador (interface, navegação, tema e screenshots), com [Playwright](https://playwright.dev/). O Node.js 20+ só é necessário para estes testes; o projeto em si continua rodando apenas com PHP.
 
 ```bash
 npm install
@@ -95,7 +96,9 @@ E2E_WEBKIT=1 npm run test:e2e                 # inclui o WebKit (sempre ativo no
 
 Os testes não acessam a internet: miniaturas, fontes e o player do YouTube são respondidos localmente. Os screenshots de referência ficam em `tests/e2e/__screenshots__` e dependem do sistema operacional e das fontes instaladas; se mudar de máquina, regenere-os.
 
-O GitHub Actions (`.github/workflows/tests.yml`) roda as duas suítes a cada push e pull request.
+O GitHub Actions (`.github/workflows/tests.yml`) roda as duas suítes a cada push e pull request: PHPUnit em PHP 8.2 e 8.4, e Playwright no Chromium e no WebKit.
+
+O `composer.json` fixa a plataforma em PHP 8.2 (`config.platform.php`). Assim o `composer update` só escolhe versões de pacotes que funcionam no PHP mínimo suportado, mesmo rodando num PHP mais novo.
 
 ## Tecnologias
 
@@ -104,10 +107,10 @@ O GitHub Actions (`.github/workflows/tests.yml`) roda as duas suítes a cada pus
 | Laravel 12 (PHP) | Rotas, controllers e renderização das páginas |
 | Blade | Layout, componentes e templates das páginas |
 | CSS3 | Layout, responsividade, tipografia e temas |
-| JavaScript | Inicialização, alternância e persistência do tema |
+| JavaScript | Tema, busca, botões interativos, menu e miniaturas |
 | Roboto (fonte variável, licença OFL) | Tipografia da interface, servida de `public/fonts` |
 | YouTube | Player incorporado, links e miniaturas externas |
-| PHPUnit | Testes das páginas, rotas e links |
+| PHPUnit | Testes das páginas, rotas, links, busca e acessibilidade |
 | Playwright | Testes de navegador: tema, navegação e screenshots |
 | GitHub Actions | Execução dos testes a cada push e pull request |
 
@@ -116,39 +119,53 @@ O GitHub Actions (`.github/workflows/tests.yml`) roda as duas suítes a cada pus
 ```text
 clone-youtube/
 ├── app/
-│   ├── Data/                     # Objetos Video, Channel e FeaturedVideo
+│   ├── Console/Commands/         # catalog:check-thumbnails
+│   ├── Data/                     # Video, Channel, FeaturedVideo e Category
 │   ├── Http/Controllers/         # HomeController e VideoController
 │   └── Repositories/
-│       └── VideoRepository.php   # Catálogo central dos vídeos exibidos
+│       └── VideoRepository.php   # Catálogo dos vídeos e busca
+├── docs/
+│   ├── specs/                    # Specs das melhorias
+│   ├── desempenho/               # Relatório das dependências externas
+│   └── acessibilidade/           # Roteiro e registro dos testes com leitores de tela
 ├── public/
-│   ├── css/base.css              # Tokens de tema, reset e cabeçalho compartilhados
-│   ├── css/home.css              # Estilos da página inicial
-│   ├── css/video.css             # Estilos da página de vídeo
-│   ├── css/theme.css             # Ícones e transições da troca de tema
-│   ├── js/theme.js               # Alternância e persistência do tema
-│   └── images/                   # Ícones, logos e imagens locais
+│   ├── css/                      # base, home, video, theme, media, interactions e a11y
+│   ├── js/                       # theme, search, interactions e media
+│   ├── fonts/                    # Roboto (woff2) e licença OFL
+│   └── images/                   # Ícones, logos e imagem alternativa das miniaturas
 ├── resources/views/
-│   ├── components/               # Layout, cabeçalho, cartões de vídeo, botão de tema, avatar
+│   ├── components/               # Layout, cabeçalho, menu, cartões, miniatura, chips, aviso…
 │   ├── home.blade.php            # Página inicial
 │   └── video.blade.php           # Página do vídeo
 ├── routes/web.php                # Definição das rotas
 ├── tests/
-│   ├── Feature/                  # PagesTest e LinksTest (PHPUnit)
+│   ├── Unit/                     # Busca no repositório e formatação de números
+│   ├── Feature/                  # Páginas, links, busca, interações, miniaturas, acessibilidade
 │   └── e2e/                      # Testes de navegador (Playwright)
 ├── playwright.config.ts          # Configuração do Playwright
-└── .github/workflows/tests.yml   # CI
+├── lighthouserc.json             # Orçamento de desempenho (Lighthouse CI)
+└── .github/workflows/            # tests.yml (testes) e catalog.yml (miniaturas, semanal)
 ```
 
 ## Melhorias possíveis
 
-- Tornar interativos os botões de curtir, compartilhar, download, inscrição e menu.
-- Implementar busca e filtros de vídeos dentro da própria página.
-- Adicionar estados de carregamento e imagens alternativas se uma miniatura externa falhar.
-- Melhorar acessibilidade com navegação por teclado e testes com leitores de tela.
-- Avaliar o desempenho e a disponibilidade das dependências externas, como fontes e miniaturas.
-- Adicionar testes automatizados para a interface, os links e a persistência do tema.
-- Unificar o cabeçalho e os estilos das duas páginas em um único componente.
-- Mover o catálogo de vídeos para um banco de dados.
+Feitas (as specs estão em [`docs/specs`](docs/specs/README.md)):
+
+- [x] Unificar o cabeçalho e os estilos das duas páginas.
+- [x] Testes automatizados para a interface, os links e a persistência do tema.
+- [x] Botões de curtir, compartilhar, download, inscrição e menu interativos.
+- [x] Busca e filtros de vídeos dentro da própria página.
+- [x] Estados de carregamento e imagens alternativas para as miniaturas.
+- [x] Avaliação de desempenho e disponibilidade das dependências externas.
+- [x] Acessibilidade: navegação por teclado, foco visível, semântica e contraste.
+
+Pendentes:
+
+- [ ] Executar o roteiro com leitores de tela (NVDA, VoiceOver) e registrar os resultados em [`docs/acessibilidade`](docs/acessibilidade/testes-leitores-de-tela.md).
+- [ ] Testes de navegador para os botões, a busca, as miniaturas e a acessibilidade (axe).
+- [ ] Juntar `media.css`, `interactions.css` e `a11y.css` ao `base.css`.
+- [ ] Carregar o player do YouTube só ao clicar (a maior economia apontada no relatório de desempenho).
+- [ ] Mover o catálogo de vídeos para um banco de dados.
 
 ## Observações
 
