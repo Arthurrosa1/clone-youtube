@@ -1,5 +1,6 @@
 /*
- * Estados de carregamento e imagens alternativas das miniaturas e do player.
+ * Estados de carregamento e imagens alternativas das miniaturas e do player,
+ * e a fachada do player (o iframe só é inserido no clique).
  *
  * Carregado no <head> sem defer: os listeners usam a fase de captura no
  * document, então pegam os eventos load/error de imagens que terminam
@@ -94,6 +95,40 @@
         fallback.hidden = false;
     }
 
+    function startPlayerTimeout(player) {
+        setTimeout(() => {
+            if (!player.classList.contains("is-loaded")) {
+                showPlayerFallback(player);
+            }
+        }, playerTimeoutMs);
+    }
+
+    // Fachada do player: o iframe do YouTube só é criado no clique.
+    function loadPlayer(player) {
+        const iframe = document.createElement("iframe");
+
+        iframe.src = player.dataset.embedSrc;
+        iframe.title = player.dataset.embedTitle;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+
+        player.querySelector("[data-player-facade]")?.remove();
+        player.prepend(iframe);
+        // O botão sumiu: o foco vai para o player, para o teclado continuar ali.
+        iframe.focus();
+        startPlayerTimeout(player);
+    }
+
+    document.addEventListener("click", (event) => {
+        const facade = event.target instanceof Element && event.target.closest("[data-player-facade]");
+        const player = facade && facade.closest("[data-player]");
+
+        if (player) {
+            loadPlayer(player);
+        }
+    });
+
     document.addEventListener("DOMContentLoaded", () => {
         // Imagens já completas (cache) antes deste ponto.
         document.querySelectorAll("img[data-fallbacks]").forEach((img) => {
@@ -107,14 +142,6 @@
                 // complete com largura 0 = imagem quebrada.
                 nextFallback(img);
             }
-        });
-
-        document.querySelectorAll("[data-player]").forEach((player) => {
-            setTimeout(() => {
-                if (!player.classList.contains("is-loaded")) {
-                    showPlayerFallback(player);
-                }
-            }, playerTimeoutMs);
         });
     });
 })();

@@ -56,7 +56,7 @@ Observações:
 | --- | --- | --- | --- |
 | D1 | Hospedar a Roboto localmente | **Adotada (implementada)** | Elimina 2 conexões (~0,4 s de configuração somadas, medidas) e o **único CSS de terceiros que bloqueia a renderização**, o que resolve o pior caso de timeout. Mesmos bytes (42 KB) e mesmo arquivo variável. Também resolve a questão de privacidade (nenhum IP enviado ao Google para carregar a fonte). |
 | D2 | Reduzir espessuras | **Adotada (implícita na D1)** | Com o arquivo variável, um único woff2 cobre 100–900; não há o que cortar em bytes. O peso 500 não é usado no CSS (`grep font-weight`: só 600 e 700, além do 400 padrão). |
-| D3 | Fachada do player | **Recomendada, adiada para PR próprio** | Maior economia medida: ≈ 792 KB (gzip) e várias conexões a menos na página de vídeo antes de qualquer interação, mais que o dobro de todas as miniaturas juntas. Adiada porque a spec 05 (R13–R14) está mexendo no player em paralelo; implementar depois do merge da 05, usando `youtube-nocookie.com`, um `<button>` com nome acessível e foco movido para o iframe após o clique. |
+| D3 | Fachada do player | **Adotada (implementada, 12/12/2026)** | Maior economia medida: ≈ 792 KB (gzip) e várias conexões a menos na página de vídeo antes de qualquer interação, mais que o dobro de todas as miniaturas juntas. A página mostra a miniatura (`hqdefault`, com `fetchpriority="high"`) e um `<button>` "Reproduzir vídeo: …"; o iframe de `youtube-nocookie.com` (`?autoplay=1`) só é criado no clique e recebe o foco. O timeout de 10 s da spec 05 (R14) passa a contar a partir do clique. Sem JS, um `<noscript>` mostra o iframe direto. |
 | D4 | Miniaturas em WebP | **Não adotada** | Economia medida pequena: −14% na home (297 → 254 KB) e −10% no vídeo (319 → 287 KB), e algumas miniaturas WebP são **maiores** que o JPEG. Além disso, um ID não tem WebP, e `<picture>` **não** volta para o JPEG quando a fonte WebP responde 404. Alternativa mais eficaz para a spec 05: usar `mqdefault.jpg` (320×180, já em 16:9) nas recomendações, que são exibidas pequenas: 181 KB contra 319 KB (−43%). |
 | D5 | `preconnect` para `i.ytimg.com` | **Não adotada** | As `<img>` estão no HTML inicial; o *preload scanner* do navegador abre a conexão com o `i.ytimg.com` assim que lê o HTML, então o `preconnect` não antecipa quase nada. Sem medição no navegador, não há dado que justifique. Reavaliar se a spec 05 passar a inserir imagens por JS. |
 | D6 | Dividir `theme.js` (inline mínimo + `defer`) | **Adiada** | O arquivo tem 2,1 KB gzip, vem da mesma origem (mesma conexão HTTP/2) e custa no máximo uma ida e volta. O ganho não pôde ser medido sem Lighthouse, e a mudança colide com a spec 05 (adiciona a classe `js` em `theme.js`) e com o teste "sem flash" da spec 02. Reavaliar com o Lighthouse CI rodando. |
@@ -84,6 +84,16 @@ Observações:
 | Bytes da fonte | 42,1 KB + 1,8 KB de CSS | 42,1 KB |
 | Recurso local servido | — | `/fonts/roboto-latin-v51.woff2` → 200, `font/woff2`, 43.136 B (verificado com `php artisan serve`) |
 | LCP / CLS / TBT / score | não medido | não medido (ver acima) |
+
+### Fachada do player (D3)
+
+| Medição em `/video`, antes do clique | Antes | Depois |
+| --- | --- | --- |
+| Requisições a `youtube.com/embed` e scripts do player | HTML + `base.js` + `ytembeds` + CSS + outros (≈ 792 KB gzip nos 4 principais) | 0 (verificado no Playwright: nenhuma requisição a `/embed/` até o clique) |
+| Domínio do player | `www.youtube.com` | `www.youtube-nocookie.com` |
+| LCP / TBT | não medido | não medido (Lighthouse CI ainda não roda) |
+
+Testes: `ExternalDependenciesTest` (nenhum iframe fora do `<noscript>`, botão com nome acessível, URL sem cookies) e `tests/e2e/pages.spec.ts` (nada baixado antes do clique; clique e Enter inserem o iframe e o foco vai para ele). As referências de screenshot de `/video` foram regeradas.
 
 ## Orçamento de desempenho no CI
 

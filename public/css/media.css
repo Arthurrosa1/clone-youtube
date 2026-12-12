@@ -94,11 +94,64 @@ html.js .player.is-loaded iframe {
     z-index: 1;
 }
 
-/* ---------- Player indisponível ---------- */
+/* ---------- Fachada do player (miniatura + play até o clique) ---------- */
 
 .player {
     position: relative;
 }
+
+.player-facade {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.player-facade .thumbnail-wrap {
+    height: 100%;
+    border-radius: 0;
+    aspect-ratio: auto;
+}
+
+.player-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+}
+
+.player-play-icon path {
+    fill: #fff;
+}
+
+.player-play-icon .player-play-bg {
+    fill: #212121;
+    fill-opacity: 0.8;
+}
+
+.player-facade:hover .player-play-bg,
+.player-facade:focus-visible .player-play-bg {
+    fill: #f00;
+    fill-opacity: 1;
+}
+
+/* O contorno padrão ficaria cortado pelo overflow: hidden do .player. */
+.player-facade:focus-visible {
+    outline-offset: -4px;
+}
+
+/* Sem JS o botão não funciona; o <noscript> mostra o iframe. */
+html:not(.js) .player-facade {
+    display: none;
+}
+
+/* ---------- Player indisponível ---------- */
 
 .player-fallback {
     position: absolute;

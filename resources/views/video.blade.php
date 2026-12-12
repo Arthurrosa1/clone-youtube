@@ -7,13 +7,30 @@
 
     <div class="container">
         <main id="conteudo" class="video-principal" tabindex="-1">
-            <div class="player" data-player>
-                <iframe
-                    src="{{ $video->embedUrl() }}"
-                    title="{{ $video->title }}"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen></iframe>
+            {{--
+                Fachada: só a miniatura e o botão de play. O iframe do YouTube (~800 KB gzip)
+                é inserido por media.js no clique. Ver D3 em docs/desempenho/relatorio-dependencias.md.
+            --}}
+            <div class="player" data-player
+                data-embed-src="{{ $video->embedUrl() }}?autoplay=1"
+                data-embed-title="{{ $video->title }}">
+                <button class="player-facade" type="button" data-player-facade
+                    aria-label="Reproduzir vídeo: {{ $video->title }}">
+                    <x-thumbnail :video="$video" eager priority />
+                    <svg class="player-play-icon" viewBox="0 0 68 48" aria-hidden="true">
+                        <path class="player-play-bg" d="M66.5 7.7a8.6 8.6 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.6 8.6 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.6 8.6 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.6 8.6 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3Z"></path>
+                        <path d="M45 24 27 14v20"></path>
+                    </svg>
+                </button>
+                {{-- Sem JS o botão não faz nada: carrega o player direto. --}}
+                <noscript>
+                    <iframe
+                        src="{{ $video->embedUrl() }}"
+                        title="{{ $video->title }}"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allowfullscreen></iframe>
+                </noscript>
                 {{-- Mostrado por media.js se o player não carregar a tempo. --}}
                 <a class="player-fallback" href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer" hidden>
                     <x-thumbnail :video="$video" class="player-fallback-img" />

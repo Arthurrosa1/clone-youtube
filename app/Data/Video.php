@@ -19,9 +19,12 @@ final readonly class Video
         return 'https://www.youtube.com/watch?v='.$this->id;
     }
 
+    /**
+     * Domínio sem cookies: o YouTube só grava cookies depois que o vídeo toca.
+     */
     public function embedUrl(): string
     {
-        return 'https://www.youtube.com/embed/'.$this->id;
+        return 'https://www.youtube-nocookie.com/embed/'.$this->id;
     }
 
     public function thumbnailUrl(): string
