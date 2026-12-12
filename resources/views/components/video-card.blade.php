@@ -7,8 +7,9 @@
     @if ($hidden) hidden @endif>
     <x-thumbnail :video="$video" :eager="$eager" :priority="$priority" class="thumb-video" />
     <div class="info-video">
-        <span class="logo-canal channel-badge {{ $video->channel->badgeClass }}"
-            aria-hidden="true">{{ $video->channel->badge }}</span>
+        {{-- Decorativa: o nome do canal vem logo abaixo do título. --}}
+        <img class="logo-canal" src="{{ asset($video->channel->logo) }}" alt="" width="36" height="36"
+            loading="lazy" decoding="async">
         <div class="descricao-video">
             <h2>
                 <a class="video-link" href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer">
@@ -16,7 +17,6 @@
                 </a>
             </h2>
             <p>{{ $video->channel->name }}</p>
-            <p>{{ $video->summary }}</p>
         </div>
     </div>
 </article>

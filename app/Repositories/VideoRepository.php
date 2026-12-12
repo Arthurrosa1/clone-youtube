@@ -21,12 +21,18 @@ class VideoRepository
 
     public function __construct()
     {
+        // Canais reais de cada vídeo (autor no oEmbed do YouTube), com a foto baixada
+        // para public/images/channels para não depender do yt3.googleusercontent.com.
         $this->channels = [
-            'nba' => new Channel('NBA', 'NBA', 'nba-badge', 'Canal NBA', Category::Nba, id: 'nba'),
-            'nba-brasil' => new Channel('NBA Brasil', 'NBA', 'nba-badge', 'Canal NBA Brasil', Category::Nba, id: 'nba-brasil'),
-            'augusto-galego' => new Channel('Augusto Galego', 'AG', 'programming-badge', 'Canal Augusto Galego', Category::Programacao, id: 'augusto-galego'),
-            'dexter' => new Channel('Dexter', 'D', 'dexter-badge', 'Série Dexter', Category::Series, id: 'dexter'),
-            'breaking-bad' => new Channel('Breaking Bad', 'BB', 'breaking-bad-badge', 'Série Breaking Bad', Category::Series, id: 'breaking-bad'),
+            'nba' => new Channel('NBA', 'images/channels/nba.jpg', Category::Nba, id: 'nba'),
+            'nbartv' => new Channel('NBArtv', 'images/channels/nbartv.jpg', Category::Nba, id: 'nbartv'),
+            'nba-brasil' => new Channel('NBA Brasil', 'images/nba.png', Category::Nba, id: 'nba-brasil'),
+            'augusto-galego' => new Channel('Augusto Galego', 'images/channels/augusto-galego.jpg', Category::Programacao, id: 'augusto-galego'),
+            'dexter-official' => new Channel('Dexter Official', 'images/channels/dexter-official.jpg', Category::Series, id: 'dexter-official'),
+            'vzl' => new Channel('vzl', 'images/channels/vzl.jpg', Category::Series, id: 'vzl'),
+            'ce-ta-ligado' => new Channel('Cê Tá Ligado?', 'images/channels/ce-ta-ligado.jpg', Category::Series, id: 'ce-ta-ligado'),
+            'rotten-tomatoes-tv' => new Channel('Rotten Tomatoes TV', 'images/channels/rotten-tomatoes-tv.jpg', Category::Series, id: 'rotten-tomatoes-tv'),
+            'wanderley-carlos' => new Channel('Wanderley Carlos de Carvalho', 'images/channels/wanderley-carlos.jpg', Category::Series, id: 'wanderley-carlos'),
         ];
     }
 
@@ -115,7 +121,7 @@ class VideoRepository
             $this->video('sLWrGJjJIsM', 'Top 100 Plays of the 2025-26 NBA Season', 'nba',
                 summary: 'Melhores jogadas da temporada',
                 thumbnailAlt: 'Melhores jogadas da temporada 2025-26 da NBA'),
-            $this->video('IZjXyD0bb3o', 'Best Moments from the 2025-26 NBA Season', 'nba',
+            $this->video('IZjXyD0bb3o', 'Best Moments from the 2025-26 NBA Season', 'nbartv',
                 summary: 'Destaques da temporada',
                 thumbnailAlt: 'Melhores momentos da temporada 2025-26 da NBA'),
             $this->video('4kUmLnTXXoI', 'The Top 100 Plays of 2025!', 'nba',
@@ -130,22 +136,22 @@ class VideoRepository
             $this->video('QyVFkGuswl4', 'Se afaste do código o mais rápido possível', 'augusto-galego',
                 summary: 'Programação e carreira',
                 thumbnailAlt: 'Augusto Galego fala sobre carreira e programação'),
-            $this->video('ELBJHlEx9hs', "Dexter's Smartest Moments - Super Compilation", 'dexter',
+            $this->video('ELBJHlEx9hs', "Dexter's Smartest Moments - Super Compilation", 'dexter-official',
                 summary: 'Momentos da série',
                 thumbnailAlt: 'Compilado dos momentos mais inteligentes de Dexter'),
-            $this->video('-np9VLUXJyw', 'Try Not to Laugh at These Dexter Moments', 'dexter',
+            $this->video('-np9VLUXJyw', 'Try Not to Laugh at These Dexter Moments', 'vzl',
                 summary: 'Cenas da série',
                 thumbnailAlt: 'Momentos engraçados da série Dexter'),
-            $this->video('zwJcXbLC61w', 'When Dexter Reached His Absolute Prime', 'dexter',
+            $this->video('zwJcXbLC61w', 'When Dexter Reached His Absolute Prime', 'ce-ta-ligado',
                 summary: 'Melhores momentos',
                 thumbnailAlt: 'Dexter em seu melhor momento'),
-            $this->video('Kx5fqekjoJ8', 'As 7 cenas mais iradas de Breaking Bad!', 'breaking-bad',
+            $this->video('Kx5fqekjoJ8', 'As 7 cenas mais iradas de Breaking Bad!', 'ce-ta-ligado',
                 summary: 'Cenas da série',
                 thumbnailAlt: 'Sete cenas marcantes da série Breaking Bad'),
-            $this->video('46l2HlRQHk8', "Breaking Bad's Most Iconic Scenes", 'breaking-bad',
+            $this->video('46l2HlRQHk8', "Breaking Bad's Most Iconic Scenes", 'rotten-tomatoes-tv',
                 summary: 'Momentos inesquecíveis',
                 thumbnailAlt: 'Cenas mais icônicas de Breaking Bad'),
-            $this->video('Ly1o219rj5U', 'Eu não estou em perigo, eu sou o perigo', 'breaking-bad',
+            $this->video('Ly1o219rj5U', 'Eu não estou em perigo, eu sou o perigo', 'wanderley-carlos',
                 summary: 'Cena clássica da série',
                 thumbnailAlt: 'Walter White diz: eu não estou em perigo, eu sou o perigo'),
         ];

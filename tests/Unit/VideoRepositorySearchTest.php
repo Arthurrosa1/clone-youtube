@@ -38,7 +38,7 @@ class VideoRepositorySearchTest extends TestCase
 
     public function test_search_matches_the_channel_name(): void
     {
-        $this->assertCount(3, $this->repository->search('breaking'));
+        $this->assertCount(3, $this->repository->search('galego'));
     }
 
     public function test_search_ignores_case(): void

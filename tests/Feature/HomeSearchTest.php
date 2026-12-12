@@ -32,12 +32,12 @@ class HomeSearchTest extends TestCase
 
     public function test_search_query_filters_the_feed(): void
     {
-        $response = $this->get('/?q=breaking');
+        $response = $this->get('/?q=galego');
 
         $response->assertOk()
             ->assertSee('3 vídeos encontrados')
-            ->assertSee('value="breaking"', false)
-            ->assertSee('<title>breaking – YouTube</title>', false);
+            ->assertSee('value="galego"', false)
+            ->assertSee('<title>galego – YouTube</title>', false);
 
         $this->assertSame(3, $this->visibleCards($response));
     }
@@ -138,7 +138,7 @@ class HomeSearchTest extends TestCase
     public function test_cards_expose_search_data_for_the_client(): void
     {
         $this->get('/')
-            ->assertSee('data-search="as 7 cenas mais iradas de breaking bad! breaking bad cenas da serie"', false)
+            ->assertSee('data-search="as 7 cenas mais iradas de breaking bad! ce ta ligado? cenas da serie"', false)
             ->assertSee('data-category="series"', false)
             ->assertSee(asset('js/search.js'), false);
     }
