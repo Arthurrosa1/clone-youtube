@@ -78,6 +78,7 @@ class AccessibilityTest extends TestCase
 
         foreach ($cards[1] as $card) {
             $this->assertSame(1, substr_count($card, '<a '), 'Cada cartão deve ter um único link.');
+            $this->assertStringNotContainsString('new-tab-icon', $card, 'O título do vídeo não mostra o ícone de nova aba.');
             $this->assertStringContainsString('alt=""', $card, 'A miniatura é decorativa; o título nomeia o link.');
             $this->assertMatchesRegularExpression('/<img class="logo-canal" src="[^"]+\/images\/[^"]+" alt=""/', $card);
         }

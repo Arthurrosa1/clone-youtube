@@ -91,7 +91,7 @@ main[tabindex="-1"]:focus {
 /* 3 vídeos por linha; 2 em telas médias e 1 no celular. */
 .video-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 16px;
+    gap: 12px 24px;
     min-width: 0;
 }
 

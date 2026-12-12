@@ -5,7 +5,7 @@
         <span class="duration"><span class="sr-only">Duração: </span>{{ $video->duration }}</span>
     </x-thumbnail>
     <span class="title">
-        <span class="video-title">{{ $video->title }}<x-new-tab-hint /></span>
+        <span class="video-title">{{ $video->title }}<x-new-tab-hint :icon="false" /></span>
         <span class="channel-name">{{ $video->channel->name }}</span>
         <span class="video-meta">{{ $video->meta }}</span>
     </span>

@@ -13,7 +13,7 @@
         <div class="descricao-video">
             <h2>
                 <a class="video-link" href="{{ $video->url() }}" target="_blank" rel="noopener noreferrer">
-                    {{ $video->title }}<x-new-tab-hint />
+                    {{ $video->title }}<x-new-tab-hint :icon="false" />
                 </a>
             </h2>
             <p>{{ $video->channel->name }}</p>
