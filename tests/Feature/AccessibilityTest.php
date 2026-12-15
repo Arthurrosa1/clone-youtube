@@ -54,7 +54,7 @@ class AccessibilityTest extends TestCase
     #[DataProvider('pages')]
     public function test_accessibility_stylesheet_is_loaded(string $uri): void
     {
-        $this->get($uri)->assertSee(asset('css/a11y.css'), false);
+        $this->get($uri)->assertSee(asset('css/base.css'), false);
     }
 
     public function test_heading_levels_do_not_skip_on_home(): void

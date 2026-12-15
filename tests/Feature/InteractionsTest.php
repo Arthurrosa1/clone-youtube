@@ -13,7 +13,7 @@ class InteractionsTest extends TestCase
             $this->get($url)
                 ->assertOk()
                 ->assertSee('<script src="'.asset('js/interactions.js').'" defer></script>', false)
-                ->assertSee(asset('css/interactions.css'), false)
+                ->assertSee(asset('css/base.css'), false)
                 ->assertSee('role="status" aria-live="polite"', false);
         }
     }

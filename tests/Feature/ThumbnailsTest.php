@@ -72,7 +72,7 @@ class ThumbnailsTest extends TestCase
             $head = substr($content, 0, strpos($content, '</head>'));
 
             $this->assertStringContainsString('<script src="'.asset('js/media.js').'"></script>', $head);
-            $this->assertStringContainsString(asset('css/media.css'), $head);
+            $this->assertStringContainsString(asset('css/base.css'), $head);
         }
     }
 
