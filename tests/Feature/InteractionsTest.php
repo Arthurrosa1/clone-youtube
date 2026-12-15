@@ -28,7 +28,8 @@ class InteractionsTest extends TestCase
             ->assertSee('data-video-id="'.$featured->video->id.'"', false)
             ->assertSee('role="group" aria-label="Avaliação do vídeo"', false)
             ->assertSee('data-rating="like" data-likes="2000"', false)
-            ->assertSee('aria-label="Gostei, 2.000 curtidas"', false)
+            ->assertSee('aria-label="Gostei, 2 mil curtidas"', false)
+            ->assertSee('title="Gostei, 2.000 curtidas"', false)
             ->assertSee('data-rating="dislike" aria-label="Não gostei"', false)
             ->assertSee('<span class="like-count" data-like-count>2 mil</span>', false);
     }
