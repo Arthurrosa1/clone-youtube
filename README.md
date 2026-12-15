@@ -84,7 +84,7 @@ Testes do servidor (HTML das páginas, links e catálogo de vídeos), com PHPUni
 composer test
 ```
 
-Testes de navegador (interface, navegação, tema e screenshots), com [Playwright](https://playwright.dev/). O Node.js 20+ só é necessário para estes testes; o projeto em si continua rodando apenas com PHP.
+Testes de navegador (interface, navegação, tema, botões, busca, miniaturas, acessibilidade com [axe](https://github.com/dequelabs/axe-core-npm/tree/develop/packages/playwright) e screenshots), com [Playwright](https://playwright.dev/). O Node.js 20+ só é necessário para estes testes; o projeto em si continua rodando apenas com PHP.
 
 ```bash
 npm install
@@ -111,7 +111,8 @@ O `composer.json` fixa a plataforma em PHP 8.2 (`config.platform.php`). Assim o 
 | Roboto (fonte variável, licença OFL) | Tipografia da interface, servida de `public/fonts` |
 | YouTube | Player incorporado, links e miniaturas externas |
 | PHPUnit | Testes das páginas, rotas, links, busca e acessibilidade |
-| Playwright | Testes de navegador: tema, navegação e screenshots |
+| Playwright | Testes de navegador: tema, navegação, botões, busca, miniaturas e screenshots |
+| axe-core | Verificação automática de acessibilidade (WCAG 2.2 AA) nos testes de navegador |
 | GitHub Actions | Execução dos testes a cada push e pull request |
 
 ## Estrutura do projeto
@@ -153,6 +154,7 @@ Feitas (as specs estão em [`docs/specs`](docs/specs/README.md)):
 
 - [x] Unificar o cabeçalho e os estilos das duas páginas.
 - [x] Testes automatizados para a interface, os links e a persistência do tema.
+- [x] Testes de navegador para os botões, a busca, as miniaturas e a acessibilidade (axe).
 - [x] Botões de curtir, compartilhar, download, inscrição e menu interativos.
 - [x] Busca e filtros de vídeos dentro da própria página.
 - [x] Estados de carregamento e imagens alternativas para as miniaturas.
@@ -163,7 +165,6 @@ Feitas (as specs estão em [`docs/specs`](docs/specs/README.md)):
 Pendentes:
 
 - [ ] Executar o roteiro com leitores de tela (NVDA, VoiceOver) e registrar os resultados em [`docs/acessibilidade`](docs/acessibilidade/testes-leitores-de-tela.md).
-- [ ] Testes de navegador para os botões, a busca, as miniaturas e a acessibilidade (axe).
 - [ ] Carregar o player do YouTube só ao clicar (a maior economia apontada no relatório de desempenho).
 - [ ] Mover o catálogo de vídeos para um banco de dados.
 

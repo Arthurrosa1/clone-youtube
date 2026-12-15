@@ -32,7 +32,7 @@ Curtir/não gostei, compartilhar, download, inscrição (página de vídeo) e me
 1. **R1** — Separar em dois botões dentro de um grupo (`role="group"`, `aria-label="Avaliação do vídeo"`): "Gostei" e "Não gostei", cada um com `aria-pressed`.
 2. **R2** — Estados mutuamente exclusivos: `none` → `like` → `none`; `like` + clicar em "não gostei" → `dislike`.
 3. **R3** — O total de curtidas soma 1 quando o estado é `like`. Para isso, `FeaturedVideo` ganha `likesCount: int` (ex.: `2000`), e o texto é formatado com `Intl.NumberFormat('pt-BR', { notation: 'compact' })`. O servidor renderiza o mesmo texto formatado (sem JS, a página continua correta).
-   O texto visível fica compacto (2.000 e 2.001 aparecem ambos como "2 mil", como no YouTube); o número exato vai no `title` e no `aria-label` do botão ("Gostei, 2.001 curtidas"), formatado com `Intl.NumberFormat('pt-BR')`.
+   O texto visível fica compacto (2.000 e 2.001 aparecem ambos como "2 mil", como no YouTube); o `aria-label` repete o texto visível ("Gostei, 2 mil curtidas", WCAG 2.5.3 — nome contém o rótulo visível) e o número exato vai no `title` ("Gostei, 2.001 curtidas"), formatado com `Intl.NumberFormat('pt-BR')`.
 4. **R4** — Ícone preenchido quando ativo (variante CSS/SVG; os PNGs atuais não têm versão preenchida, então trocar por SVG inline segue a linha da spec 01).
 
 ### Inscrição
@@ -72,7 +72,7 @@ Curtir/não gostei, compartilhar, download, inscrição (página de vídeo) e me
 
 ## Critérios de aceitação
 
-- [ ] Gostei/não gostei alternam como em R2, e o `aria-label` passa de "Gostei, 2.000 curtidas" para "Gostei, 2.001 curtidas" (e volta ao desfazer).
+- [ ] Gostei/não gostei alternam como em R2, e o `title` passa de "Gostei, 2.000 curtidas" para "Gostei, 2.001 curtidas" (e volta ao desfazer).
 - [ ] Recarregar a página mantém avaliação, inscrição, download e menu recolhido.
 - [ ] Compartilhar funciona nos três caminhos (share, clipboard, dialog).
 - [ ] Gaveta do menu: Esc fecha e o foco volta ao botão.
