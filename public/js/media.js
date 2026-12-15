@@ -7,7 +7,7 @@
  * antes do DOMContentLoaded.
  */
 (() => {
-    // Só com JS as imagens começam invisíveis (ver media.css).
+    // Só com JS as imagens começam invisíveis (ver base.css).
     document.documentElement.classList.add("js");
 
     // Placeholder cinza que o i.ytimg.com devolve (com status 404) para

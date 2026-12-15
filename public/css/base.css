@@ -1,7 +1,9 @@
 /*
  * Estilos compartilhados pelas duas páginas: tokens de tema, reset,
- * cabeçalho (<x-site-header>), busca, botões de ícone e avatar.
- * Carregado antes do CSS de cada página.
+ * cabeçalho (<x-site-header>), busca, botões de ícone, avatar, miniaturas
+ * e player, acessibilidade e botões interativos.
+ * Carregado antes do CSS de cada página: quando uma regra daqui precisa
+ * vencer a da página, ela usa um seletor mais específico.
  */
 
 /* ---------- Tokens de tema ---------- */
@@ -262,4 +264,600 @@ html[data-theme="dark"] .brand .logo {
     clip: rect(0 0 0 0) !important;
     white-space: nowrap !important;
     border: 0 !important;
+}
+
+/* ==========================================================================
+ * Miniaturas e player: skeleton enquanto carregam e imagem alternativa se falharem.
+ * O comportamento fica em js/media.js.
+ * ========================================================================== */
+
+.thumbnail-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--surface-background);
+    aspect-ratio: 16 / 9;
+}
+
+.thumbnail-wrap > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Skeleton (só com JS, para não esconder imagens sem ele) ---------- */
+
+html.js .thumbnail-wrap:not(.is-loaded),
+html.js .player:not(.is-loaded, .has-fallback) {
+    background-image: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgb(255 255 255 / 45%) 50%,
+        transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: media-shimmer 1.4s ease-in-out infinite;
+}
+
+html.js[data-theme="dark"] .thumbnail-wrap:not(.is-loaded),
+html.js[data-theme="dark"] .player:not(.is-loaded, .has-fallback) {
+    background-image: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgb(255 255 255 / 8%) 50%,
+        transparent 70%
+    );
+}
+
+html.js .player:not(.is-loaded, .has-fallback) {
+    background-color: var(--surface-background);
+}
+
+@keyframes media-shimmer {
+    from {
+        background-position: 150% 0;
+    }
+
+    to {
+        background-position: -50% 0;
+    }
+}
+
+html.js img[data-fallbacks],
+html.js .player iframe {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+html.js img[data-fallbacks].is-loaded,
+html.js .player.is-loaded iframe {
+    opacity: 1;
+}
+
+/* ---------- Imagem alternativa ---------- */
+
+.thumbnail-fallback-title {
+    display: none;
+}
+
+.thumbnail-wrap[data-fallback] .thumbnail-fallback-title {
+    position: absolute;
+    inset: auto 0 0;
+    display: -webkit-box;
+    overflow: hidden;
+    padding: 8px 10px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+/* A duração fica por cima do título alternativo. */
+.thumbnail-wrap[data-fallback] .duration {
+    z-index: 1;
+}
+
+/* ---------- Fachada do player (miniatura + play até o clique) ---------- */
+
+.player {
+    position: relative;
+}
+
+.player-facade {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.player-facade .thumbnail-wrap {
+    height: 100%;
+    border-radius: 0;
+    aspect-ratio: auto;
+}
+
+.player-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+}
+
+.player-play-icon path {
+    fill: #fff;
+}
+
+.player-play-icon .player-play-bg {
+    fill: #212121;
+    fill-opacity: 0.8;
+}
+
+.player-facade:hover .player-play-bg,
+.player-facade:focus-visible .player-play-bg {
+    fill: #f00;
+    fill-opacity: 1;
+}
+
+/* O contorno padrão ficaria cortado pelo overflow: hidden do .player. */
+.player-facade:focus-visible {
+    outline-offset: -4px;
+}
+
+/* Sem JS o botão não funciona; o <noscript> mostra o iframe. */
+html:not(.js) .player-facade {
+    display: none;
+}
+
+/* ---------- Player indisponível ---------- */
+
+.player-fallback {
+    position: absolute;
+    inset: 0;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+}
+
+.player-fallback[hidden] {
+    display: none;
+}
+
+.player-fallback .thumbnail-wrap {
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.player-fallback-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 75%);
+    font-size: 15px;
+    font-weight: 500;
+    transform: translate(-50%, -50%);
+}
+
+.player-fallback:hover .player-fallback-label,
+.player-fallback:focus-visible .player-fallback-label {
+    background: #c00;
+}
+
+/* ---------- Movimento reduzido ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html.js .thumbnail-wrap:not(.is-loaded),
+    html.js .player:not(.is-loaded, .has-fallback) {
+        background-image: none;
+        animation: none;
+    }
+
+    html.js img[data-fallbacks],
+    html.js .player iframe {
+        transition: none;
+    }
+}
+
+/* ==========================================================================
+ * Acessibilidade compartilhada pelas duas páginas (spec 07, WCAG 2.2 AA).
+ * ========================================================================== */
+
+/* ---------- Tokens ---------- */
+
+:root {
+    /* Contorno de foco: ≥ 3:1 contra todos os fundos do tema (5,8:1 no branco, 4,6:1 em #e5e5e5). */
+    --focus-ring: #065fd4;
+    /* Borda de controles (campo de busca): ≥ 3:1 contra o fundo (3,45:1). */
+    --control-border: #8a8a8a;
+}
+
+html[data-theme="dark"] {
+    /* 7,4:1 em #0f0f0f; 4,1:1 em #3f3f3f. */
+    --focus-ring: #3ea6ff;
+    /* 3,8:1 em #121212. */
+    --control-border: #717171;
+}
+
+/* ---------- Pular para o conteúdo ---------- */
+
+.skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 8px;
+    left: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--primary-text);
+    color: var(--page-background);
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
+}
+
+main[tabindex="-1"]:focus {
+    outline: none;
+}
+
+/* ---------- Foco visível ---------- */
+
+:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* O input da busca não tem contorno próprio: o formulário inteiro mostra o foco. */
+.barra-pesquisa {
+    border-color: var(--control-border);
+}
+
+.barra-pesquisa:focus-within {
+    border-color: var(--focus-ring);
+}
+
+.barra-pesquisa:has(input:focus-visible) {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+
+/* O formulário tem overflow: hidden; o contorno do botão fica para dentro para não ser cortado. */
+.barra-pesquisa button:focus-visible {
+    outline-offset: -4px;
+}
+
+/* ---------- Links que abrem em nova aba ---------- */
+
+.new-tab-icon {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-left: 0.3em;
+    vertical-align: baseline;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+    opacity: 0.6;
+}
+
+/* ---------- Reflow (WCAG 1.4.10): página inicial sem rolagem horizontal até 320 px ---------- */
+/* Abaixo de 1200 px o menu lateral some e vira gaveta (seção de botões interativos), então só a grade precisa se ajustar. */
+
+/* 3 vídeos por linha; 2 em telas médias e 1 no celular. */
+.video-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 24px;
+    min-width: 0;
+}
+
+@media (max-width: 760px) {
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .video-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.video-grid .video {
+    width: auto;
+}
+
+@media (max-width: 900px) {
+    .container > .side-menu ~ main {
+        min-width: 0;
+        padding: 0 12px;
+    }
+}
+
+/* ==========================================================================
+ * Botões interativos (spec 03): avaliação, inscrição, download, diálogos, aviso e menu lateral.
+ * ========================================================================== */
+
+/* ---------- Gostei / não gostei ---------- */
+
+.rating-group {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 18px;
+    background: var(--surface-background);
+}
+
+.rating-group .action-button {
+    background: transparent;
+}
+
+.rating-group .like-button {
+    padding-right: 10px;
+    border-radius: 18px 0 0 18px;
+}
+
+.rating-group .dislike-button {
+    padding: 0 14px 0 10px;
+    border-radius: 0 18px 18px 0;
+}
+
+.rating-group .action-button:hover {
+    background: var(--surface-hover, var(--surface-background));
+}
+
+.rating-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+.dislike-button .rating-icon {
+    transform: rotate(180deg);
+}
+
+.rating-group [aria-pressed="true"] .rating-icon {
+    fill: currentColor;
+}
+
+/* ---------- Inscrição e download ---------- */
+
+.botao-inscrever[aria-pressed="true"] {
+    background: var(--surface-background);
+    color: var(--primary-text);
+}
+
+.botao-inscrever[aria-pressed="true"]:hover {
+    background: var(--surface-hover, var(--surface-background));
+}
+
+/* :hover evita que .action-button:hover (video.css) troque o fundo do botão marcado. */
+.download-button[aria-pressed="true"],
+.download-button[aria-pressed="true"]:hover {
+    background: var(--primary-text);
+    color: var(--page-background);
+}
+
+.download-button[aria-pressed="true"] img {
+    filter: invert(1);
+}
+
+html[data-theme="dark"] .download-button[aria-pressed="true"] img {
+    filter: none;
+}
+
+/* ---------- Diálogos ---------- */
+
+.confirm-dialog {
+    width: min(100% - 32px, 400px);
+    padding: 24px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--page-background);
+    color: var(--primary-text);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 30%);
+}
+
+.confirm-dialog::backdrop,
+.menu-drawer::backdrop {
+    background: rgb(0 0 0 / 50%);
+}
+
+.confirm-dialog p {
+    margin: 0 0 20px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.share-url {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--search-background);
+    color: var(--primary-text);
+    font-size: 14px;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.dialog-button {
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 18px;
+    background: transparent;
+    color: var(--primary-text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dialog-button:hover {
+    background: var(--surface-background);
+}
+
+.dialog-button-primary {
+    background: var(--primary-text);
+    color: var(--page-background);
+}
+
+.dialog-button-primary:hover {
+    background: var(--secondary-text);
+}
+
+/* ---------- Aviso ---------- */
+
+.toast {
+    position: fixed;
+    z-index: 20;
+    bottom: 24px;
+    left: 24px;
+    max-width: min(100% - 48px, 480px);
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #0f0f0f;
+    color: #f1f1f1;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+html[data-theme="dark"] .toast {
+    background: #f1f1f1;
+    color: #0f0f0f;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Menu lateral ---------- */
+
+.nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.side-menu .logo-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+}
+
+.side-menu .logo-nav span {
+    margin: 0;
+    overflow: hidden;
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.side-menu .logo-home {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+}
+
+html[data-theme="dark"] .side-menu .logo-home,
+html[data-theme="dark"] .menu-drawer-close img {
+    filter: invert(1);
+}
+
+/* Gaveta sobreposta */
+
+.menu-drawer {
+    width: 240px;
+    max-width: 85vw;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--page-background);
+    color: var(--primary-text);
+}
+
+.menu-drawer-panel {
+    min-height: 100%;
+    padding: 0 12px 16px;
+}
+
+.menu-drawer-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 56px;
+    padding-left: 4px;
+}
+
+.menu-drawer-close img {
+    width: 22px;
+    height: 22px;
+}
+
+.menu-drawer .logo {
+    width: 90px;
+}
+
+html[data-theme="dark"] .menu-drawer .logo {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.menu-drawer .side-menu {
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .menu-drawer[open] {
+        animation: drawer-in 0.2s ease-out;
+    }
+}
+
+@keyframes drawer-in {
+    from {
+        transform: translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        transition: none;
+    }
 }
