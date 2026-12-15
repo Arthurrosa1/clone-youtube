@@ -91,13 +91,14 @@ function renderRating(group, rating) {
     const dislike = group.querySelector('[data-rating="dislike"]');
     const baseLikes = Number(like.dataset.likes) || 0;
     const likes = baseLikes + (rating === "like" ? 1 : 0);
-    const label = `Gostei, ${exactNumber.format(likes)} curtidas`;
+    const compact = compactNumber.format(likes);
 
     like.setAttribute("aria-pressed", String(rating === "like"));
     dislike.setAttribute("aria-pressed", String(rating === "dislike"));
-    like.setAttribute("aria-label", label);
-    like.setAttribute("title", label);
-    like.querySelector("[data-like-count]").textContent = compactNumber.format(likes);
+    // O nome contém o texto visível (WCAG 2.5.3); o número exato fica na descrição (title).
+    like.setAttribute("aria-label", `Gostei, ${compact} curtidas`);
+    like.setAttribute("title", `Gostei, ${exactNumber.format(likes)} curtidas`);
+    like.querySelector("[data-like-count]").textContent = compact;
 }
 
 function setupRating(actions, videoId) {

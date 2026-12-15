@@ -1,5 +1,24 @@
 const themeStorageKey = "clone-youtube-theme";
-const savedTheme = localStorage.getItem(themeStorageKey);
+
+// O localStorage pode lançar exceção (cookies bloqueados, alguns modos privados):
+// nesse caso o tema funciona normalmente, só não fica salvo.
+function readSavedTheme() {
+    try {
+        return localStorage.getItem(themeStorageKey);
+    } catch {
+        return null;
+    }
+}
+
+function saveTheme(theme) {
+    try {
+        localStorage.setItem(themeStorageKey, theme);
+    } catch {
+        // Sem armazenamento: a troca vale só para esta página.
+    }
+}
+
+const savedTheme = readSavedTheme();
 const prefersDarkTheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 document.documentElement.dataset.theme = savedTheme || (prefersDarkTheme ? "dark" : "light");
@@ -105,13 +124,13 @@ document.addEventListener("DOMContentLoaded", () => {
     themeButton?.addEventListener("click", () => {
         const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
 
-        localStorage.setItem(themeStorageKey, theme);
+        saveTheme(theme);
         changeTheme(theme, themeButton);
     });
 
     // Sem escolha salva, acompanha o tema do sistema em tempo real.
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
-        if (!localStorage.getItem(themeStorageKey)) {
+        if (!readSavedTheme()) {
             changeTheme(event.matches ? "dark" : "light");
         }
     });

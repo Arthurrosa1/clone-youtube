@@ -56,7 +56,7 @@
                     <div class="rating-group" role="group" aria-label="Avaliação do vídeo">
                         <button class="action-button like-button" type="button" aria-pressed="false"
                             data-rating="like" data-likes="{{ $featured->likesCount }}"
-                            aria-label="Gostei, {{ $featured->likesExact() }} curtidas"
+                            aria-label="Gostei, {{ $featured->likesLabel() }} curtidas"
                             title="Gostei, {{ $featured->likesExact() }} curtidas">
                             <svg class="rating-icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M7 10v11H3V10h4Zm2 11h8.3a2 2 0 0 0 2-1.6l1.3-7A2 2 0 0 0 18.6 10H14l.8-4.2a1.7 1.7 0 0 0-3.1-1.2L9 9.5V21Z"></path>

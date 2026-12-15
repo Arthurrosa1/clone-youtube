@@ -31,6 +31,11 @@
     border: 0;
 }
 
+/* media.js esconde o iframe quando mostra o link alternativo; sem isto o display: block vence o [hidden]. */
+.player iframe[hidden] {
+    display: none;
+}
+
 .video-principal h1 {
     margin: 14px 0 12px;
     font-size: 20px;
