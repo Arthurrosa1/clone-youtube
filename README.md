@@ -158,12 +158,12 @@ Feitas (as specs estão em [`docs/specs`](docs/specs/README.md)):
 - [x] Estados de carregamento e imagens alternativas para as miniaturas.
 - [x] Avaliação de desempenho e disponibilidade das dependências externas.
 - [x] Acessibilidade: navegação por teclado, foco visível, semântica e contraste.
+- [x] CSS compartilhado reunido em `base.css` (miniaturas, acessibilidade e botões interativos).
 
 Pendentes:
 
 - [ ] Executar o roteiro com leitores de tela (NVDA, VoiceOver) e registrar os resultados em [`docs/acessibilidade`](docs/acessibilidade/testes-leitores-de-tela.md).
 - [ ] Testes de navegador para os botões, a busca, as miniaturas e a acessibilidade (axe).
-- [ ] Juntar `media.css`, `interactions.css` e `a11y.css` ao `base.css`.
 - [ ] Carregar o player do YouTube só ao clicar (a maior economia apontada no relatório de desempenho).
 - [ ] Mover o catálogo de vídeos para um banco de dados.
 

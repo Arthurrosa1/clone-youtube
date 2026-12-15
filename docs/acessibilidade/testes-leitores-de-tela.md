@@ -13,7 +13,7 @@ Meta: **WCAG 2.2 nível AA** nas páginas `/` e `/video` (spec `docs/specs/07-ac
 | A5 | `lang="en"` em produção | Resolvido: padrão `pt_BR` em `config/app.php` e `APP_LOCALE=pt_BR` no `vercel.json` |
 | A6 | Nova aba sem aviso | Resolvido: "(abre em nova aba)" oculto + ícone discreto (`<x-new-tab-hint>`) |
 | A7 | Sem "Pular para o conteúdo" | Resolvido: primeiro elemento focável, aponta para `<main id="conteudo" tabindex="-1">` |
-| A8 | Foco pouco visível | Resolvido: `:focus-visible` com 2 px em `--focus-ring` (`public/css/a11y.css`); o campo de busca mostra o foco no formulário |
+| A8 | Foco pouco visível | Resolvido: `:focus-visible` com 2 px em `--focus-ring` (`public/css/base.css`); o campo de busca mostra o foco no formulário |
 | A9 | Home sem `<h1>` | Resolvido: `<h1>` visualmente oculto "Vídeos recomendados"; títulos dos cartões viraram `<h2>` |
 | A10 | Contraste | Ver tabela abaixo; corrigida a borda do campo de busca |
 
@@ -21,7 +21,7 @@ Fora deste trabalho:
 
 - **R11** (gaveta do menu, diálogos, chips, avisos seguindo o APG): os componentes ainda não existem; verificar quando as specs 03 e 04 forem integradas.
 - **Botão "Gostei"** na página de vídeo: `aria-label="Gostei"` não contém o texto visível "2 mil" (WCAG 2.5.3). Fica para a spec 03, que reestrutura o botão ("Gostei, 2.000 curtidas").
-- **Reflow do cabeçalho da home em 320 px**: depende do cabeçalho responsivo da spec 01. A grade e o menu lateral da home já se ajustam (`a11y.css`).
+- **Reflow do cabeçalho da home em 320 px**: depende do cabeçalho responsivo da spec 01. A grade e o menu lateral da home já se ajustam (`base.css`).
 
 ## Contraste dos tokens (calculado, fórmula WCAG)
 
